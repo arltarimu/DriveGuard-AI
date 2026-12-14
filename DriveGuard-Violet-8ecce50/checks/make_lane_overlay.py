@@ -12,8 +12,8 @@ writer = cv2.VideoWriter(str(OUTPUT), cv2.VideoWriter_fourcc(*"mp4v"), fps, (640
 if not cap.isOpened() or not writer.isOpened():
     raise RuntimeError("Cannot open source or create output")
 
-left_fit = None
-right_fit = None
+stable_left = 95.0
+stable_right = 610.0
 frame_index = 0
 
 while True:
@@ -45,38 +45,43 @@ while True:
             elif slope > 0.25 and (x1 + x2) / 2 > 290:
                 right_x.extend([x1, x2]); right_y.extend([y1, y2])
 
-    candidate_left = np.polyfit(left_y, left_x, 1) if len(left_x) >= 8 else None
-    candidate_right = np.polyfit(right_y, right_x, 1) if len(right_x) >= 8 else None
-    if candidate_left is not None:
-        left_fit = candidate_left if left_fit is None else 0.75 * left_fit + 0.25 * candidate_left
-    if candidate_right is not None:
-        right_fit = candidate_right if right_fit is None else 0.75 * right_fit + 0.25 * candidate_right
+    observed_left = None
+    observed_right = None
+    if len(left_x) >= 8:
+        fit = np.polyfit(left_y, left_x, 1)
+        observed_left = float(np.clip(fit[0] * 360 + fit[1], -25, 180))
+    if len(right_x) >= 8:
+        fit = np.polyfit(right_y, right_x, 1)
+        observed_right = float(np.clip(fit[0] * 360 + fit[1], 460, 665))
 
-    h, w = frame.shape[:2]
-    ys = np.array([215, 360], dtype=np.int32)
+    if observed_left is not None:
+        stable_left = 0.96 * stable_left + 0.04 * observed_left
+    if observed_right is not None:
+        stable_right = 0.96 * stable_right + 0.04 * observed_right
+
+    stable_left = float(np.clip(stable_left, -25, 180))
+    stable_right = float(np.clip(stable_right, 460, 665))
+
     overlay = frame.copy()
+    vp_x, vp_y = 320, 205
+    corridor_ys = np.arange(vp_y, 361, 4, dtype=np.int32)
+    t = np.clip((corridor_ys - vp_y) / (360 - vp_y), 0.0, 1.0)
+    left_xs = np.rint(vp_x + (stable_left - vp_x) * np.power(t, 1.42)).astype(np.int32)
+    right_xs = np.rint(vp_x + (stable_right - vp_x) * np.power(t, 1.42)).astype(np.int32)
 
-    def xy(fit):
-        if fit is None:
-            return None
-        xs = np.rint(fit[0] * ys + fit[1]).astype(np.int32)
-        return np.column_stack([xs, ys])
+    left = np.column_stack([left_xs, corridor_ys])
+    right = np.column_stack([right_xs, corridor_ys])
+    cv2.polylines(overlay, [left], False, (255, 125, 215), 2, cv2.LINE_AA)
+    cv2.polylines(overlay, [right], False, (255, 125, 215), 2, cv2.LINE_AA)
 
-    left = xy(left_fit)
-    right = xy(right_fit)
-    if left is not None:
-        cv2.polylines(overlay, [left], False, (255, 125, 215), 3, cv2.LINE_AA)
-    if right is not None:
-        cv2.polylines(overlay, [right], False, (255, 125, 215), 3, cv2.LINE_AA)
+    band = np.vstack([left, right[::-1]])
+    violet = np.zeros_like(frame)
+    cv2.fillPoly(violet, [band], (255, 82, 205))
+    overlay = cv2.addWeighted(overlay, 1.0, violet, 0.10, 0)
 
-    if left is not None and right is not None:
-        band = np.vstack([left, right[::-1]])
-        violet = np.zeros_like(frame)
-        cv2.fillPoly(violet, [band], (255, 82, 205))
-        overlay = cv2.addWeighted(overlay, 1.0, violet, 0.19, 0)
-        center_top = np.array([[(left[0, 0] + right[0, 0]) // 2, left[0, 1]]], np.int32)
-        center_bottom = np.array([[(left[1, 0] + right[1, 0]) // 2, left[1, 1]]], np.int32)
-        cv2.polylines(overlay, [np.vstack([center_top, center_bottom])], False, (255, 190, 235), 2, cv2.LINE_AA)
+    center_xs = np.rint((left_xs + right_xs) * 0.5).astype(np.int32)
+    center = np.column_stack([center_xs, corridor_ys])
+    cv2.polylines(overlay, [center], False, (255, 190, 235), 2, cv2.LINE_AA)
 
     cv2.rectangle(overlay, (12, 12), (445, 50), (16, 24, 34), -1)
     cv2.putText(overlay, "DRIVEGUARD PC PREVIEW | lane center", (22, 38), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (235, 245, 255), 1, cv2.LINE_AA)
