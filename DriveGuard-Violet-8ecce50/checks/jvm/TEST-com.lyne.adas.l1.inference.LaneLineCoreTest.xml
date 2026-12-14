@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.inference.LaneLineCoreTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:55" hostname="a4f5539b9e16" time="1.311">
+  <properties/>
+  <testcase name="singleLineIsOneSided" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.218"/>
+  <testcase name="footpathStepEdgeIsNotALaneLine" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.102"/>
+  <testcase name="carriagewayEdgesTooFarApartAreNotTheEgoLane" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.128"/>
+  <testcase name="unmarkedRoadHasNoConfidence" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.096"/>
+  <testcase name="dashedLinesAreFound" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.102"/>
+  <testcase name="centredBetweenTwoSolidLines" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.06"/>
+  <testcase name="confidenceDecaysWhenLinesDisappear" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.117"/>
+  <testcase name="offCentreGivesSignedOffset" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.137"/>
+  <testcase name="yellowEdgeLineCounts" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.129"/>
+  <testcase name="driftTowardLeftLineShowsInOffsetTrend" classname="com.lyne.adas.l1.inference.LaneLineCoreTest" time="0.214"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

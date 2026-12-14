@@ -1,0 +1,42 @@
+4b812529d8e2d108b67159174ce4921b3bf9c80b 2026-12-11 Add offline MP4 lane review to the Lyne-based DriveGuard fork
+1dd5fca4e4dfce47e62d81b4fd0ca56f46531d8e 2026-12-11 Add sampled playback to the Lyne MP4 review
+918c44d6c814a8f311830768cee66999ed81df4e 2026-12-11 Display observed curve boundaries in Lyne replay
+bb19cd02d7333be24b3f3774b8c7474f8c427154 2026-12-11 Connect camera curve overlays to the Lyne HUD
+91cbf7e91844655c69b29a29385a93d3da36e14d 2026-12-11 Validate both visible lane markings on public road clips
+6fa9e432107d0247ec4342a656d2e76da5f48db3 2026-12-11 Review low-contrast right lane markings without altering warnings
+d6858e5b9f57fff15bba23a5b5622a2d017c2405 2026-12-11 Replay Lyne object models offline using the Android decoder
+e9bd2ccfb589dd07d6132dd20cb206a983becfca 2026-12-11 Load verified Lyne object models in Android MP4 review
+e8f54578a8ee10b7ca5e6e2e6eec3fa8de157e99 2026-12-13 Review tracked MP4 motion, conditional range and lane center with stereo validation
+b6767d77de63f4237c110d801f60f13df9c54780 2026-12-13 Connect camera review to timestamped local tracking and audit prediction coverage before packaging
+d18466d4c9b8884650599e6ff6ccb78e418956a9 2026-12-13 Evaluate slow image motion in reference pixels and record coverage tradeoffs
+6c6eefc87521e9c35bdf8fede87225c3f269672d 2026-12-13 Add hard bend lane validation and document rejected gap scoring experiments
+bd687c39aa0b633f143e2fc3a901100267272d10 2026-12-13 Separate paint votes and recover shaded yellow markings in review mode
+5c5e57ab1efb02668de2b0c8210072e4d4c7c48c 2026-12-13 Suppress misleading review overlays during broad windshield reflections
+153b7936826396efc18dc2a06ba73961204e674e 2026-12-13 Review reverse bends and dim lane pairs without projecting a path in low light
+2f58f5d76e0a60b78f5ba77bfb134a5b8b5393bc 2026-12-13 Trace steep yellow boundaries and blend overlapping current observations only
+2e5319782718fd417fdd4574f35c64a33242789e 2026-12-13 Recover strong white right edges only without a valid pair and score the rendered lane midpoint
+b1481c0fbae2ff966a2662dabd8782cc057da975 2026-12-13 Project synchronized replay ego forecasts and compare with timestamped KITTI trajectories
+a3c55c54031c5eee9ec87b3bbf1658688fcd49d6 2026-12-13 Compare synchronized ego and object positions in paused diagnostics and document failed KITTI gate
+881c00ee8ced811b57079639b216ed6bc2aac799 2026-12-13 Support surveyed replay pitch markers and audit projection sensitivity across KITTI sequences
+4eeb5779b4510d1bd8e9c50435607b2d0d653873 2026-12-13 Estimate closing rate from box expansion in paused review and evaluate paired KITTI windows
+a2b32888d41d612fdecfabfb49e936885f2cb97b 2026-12-13 Preserve panoramic replay geometry and measure detected-track closing rates on KITTI video
+97b9d7b7dc144998aa487c322db0d24ad470ffd0 2026-12-13 Add optional overlapping tile inference for panoramic replay and audit tracking errors
+3f9a99327f2e658a659fc24bd623a986164b8690 2026-12-13 Evaluate synchronized road stereo depth and closing rates on tracked KITTI objects
+8d31f34925c5f7919f9e1d15cb257ea2e9f97eb0 2026-12-13 Benchmark tracked stereo crops and export local depth diagnostics with missing values
+afee6e92b53d6b2e58b8b6c32e9306375b781026 2026-12-13 Retry stereo boundary gaps with observed-pixel checks and isolate experimental CSV estimates
+b6fd2b83c6e41fc4addddd90b10c0eda2ac33593 2026-12-13 Audit missed associations and add optional three-region replay inference
+130fb485418862bb93dd2852521211997105a496 2026-12-13 Evaluate secondary EfficientDet rider evidence with strict bicycle and pedestrian scoring
+7357922bd76c6659728862a34b2514b36cd2bb6f 2026-12-13 Bound optional secondary rider inference and benchmark paired replay outputs
+8596e04fefa9caaabccc9d338750c21f09cac12d 2026-12-13 Evaluate independent midline VRU proposals by distance and occlusion
+791f42d4875d220a4197c3f2ac5b093f5eaf8a58 2026-12-13 Benchmark causal VRU proposal persistence and EfficientDet Lite2 agreement
+60f2b39d049fe050b15b210cebdd83c6fee8aadc 2026-12-13 Add immersive camera and replay controls, measured lane-center stripe and offline trace viewer
+5ab085808d4f76c7db08e7d40a8ec01864b8e5af 2026-12-13 Trace distant left paint on paired curves and audit matched replay revisions
+e9c2c55d860d793e6ed4bafdfe2a5ba752cb0824 2026-12-13 Evaluate acceleration-aware ego paths against KITTI and plot paired outcomes
+9be6996673b4604711a2c1b587419f7000ee2881 2026-12-13 Compare changing yaw in paused sensor replays and measure lateral errors
+898d65d6f7e6f5ce6376a738f3df8d923813f083 2026-12-13 Expose applied ego corrections and audit DG1 replay projection states
+303d938d7d609b1b7b62be80fbaa68aa5ba84872 2026-12-13 Break motion histories on merged pedestrian boxes and audit identity changes
+cc66c10e342441a02bc97eadb6f7ebbfd12c95c5 2026-12-13 Separate replay IDs after pedestrian merges and quantify lost continuity
+6320cc4fbec877258e40af8338fd19545c00c1a8 2026-12-13 Test crop-confirmed pedestrian separation with distinct previous detections
+3381ee6f98fc5ffc6d142d66578a9c89662ff92c 2026-12-13 Limit secondary pedestrian inference to one overlapping pair per frame
+7bf3aa67cec00fe6732a499c100cfac815589f6f 2026-12-13 Add optional hash-verified Lite0 pedestrian splits to Android video review
+8ecce50ce996ff6d7c954cd220bbb437c4179c16 2026-12-14 Render violet lane ribbons and synchronized YOLOP mask-only MP4 review

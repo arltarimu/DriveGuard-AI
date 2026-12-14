@@ -1,0 +1,11 @@
+# Lyne Indian-road detector (YOLOv8n fine-tuned on ThirdEye Indian road data + COCO animals/buses),
+# in model output order. LabelMap maps these exact names; "rider" is a person on a two-wheeler.
+person
+rider
+bicycle
+motorcycle
+autorickshaw
+car
+truck
+bus
+animal

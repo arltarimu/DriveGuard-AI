@@ -1,0 +1,9 @@
+{
+  "name": "TensorFlow EfficientDet Lite0 detection metadata v1",
+  "asset": "app/src/main/assets/efficientdet-lite0.tflite",
+  "source": "https://storage.googleapis.com/download.tensorflow.org/models/tflite/task_library/object_detection/android/lite-model_efficientdet_lite0_detection_metadata_1.tflite",
+  "modelCard": "https://www.kaggle.com/models/tensorflow/efficientdet/TfLite/lite0-detection-metadata/1",
+  "license": "Apache-2.0",
+  "bytes": 4563519,
+  "sha256": "2e04c53bfeac0ac2a30c057c7e2a777594ce39baaac35a92f74fb1e8c4fc4e0b"
+}

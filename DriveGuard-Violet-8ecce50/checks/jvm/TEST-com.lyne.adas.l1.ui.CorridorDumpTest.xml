@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.ui.CorridorDumpTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-14T05:32:57" hostname="a4f5539b9e16" time="0.0">
+  <properties/>
+  <testcase name="dump" classname="com.lyne.adas.l1.ui.CorridorDumpTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

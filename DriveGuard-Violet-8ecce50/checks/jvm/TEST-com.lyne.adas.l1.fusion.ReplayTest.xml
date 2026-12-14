@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.fusion.ReplayTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:55" hostname="a4f5539b9e16" time="0.086">
+  <properties/>
+  <testcase name="realDriveInvariants" classname="com.lyne.adas.l1.fusion.ReplayTest" time="0.086"/>
+  <system-out><![CDATA[replay bengaluru_196_296: 800 frames (1.7 min), lead in 485, max lead coast 250 ms, max lead without range 0 ms, dashboard leads 0, min lead >15 km/h 4.3 m (<1.5 m: 0), FCW critical 0 (0.00/min)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

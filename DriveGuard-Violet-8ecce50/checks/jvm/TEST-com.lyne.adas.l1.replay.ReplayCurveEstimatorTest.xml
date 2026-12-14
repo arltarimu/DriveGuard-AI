@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:56" hostname="a4f5539b9e16" time="0.111">
+  <properties/>
+  <testcase name="farCurveRequiresRepeatedRidgesAndStopsAtBlankRoad" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.036"/>
+  <testcase name="exposureAndContrastReasonsSurviveLaneFallback" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.002"/>
+  <testcase name="oneSidedShadowEdgeDoesNotSupplyARightLane" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.003"/>
+  <testcase name="detectsDimYellowOnlyWithTwoSidedContrast" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.013"/>
+  <testcase name="dimPairMayShowOnlyObservedEdgesWithoutPathOrObjects" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.013"/>
+  <testcase name="followsPaintedCurvesAndFillsOnlyTheirSharedExtent" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.003"/>
+  <testcase name="recoversNeutralPaintFromLocalContrastOnDarkerAsphalt" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.004"/>
+  <testcase name="singleVisibleLineDoesNotFillAnUnobservedBoundary" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.001"/>
+  <testcase name="flatDarkFrameSuppressesAStraightLineFallback" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.001"/>
+  <testcase name="strongCoolTintRequiresOppositeMarkAndTwoSidedContrast" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.011"/>
+  <testcase name="broadReflectionsSuppressGeometryButLocalGlareAndTunnelEdgesDoNot" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.011"/>
+  <testcase name="rightBoundaryCanTurnBackAcrossTheImage" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.004"/>
+  <testcase name="rejectsPeripheralStripeEndingAboveNearRoad" classname="com.lyne.adas.l1.replay.ReplayCurveEstimatorTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

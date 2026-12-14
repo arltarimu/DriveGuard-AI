@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.fusion.LaneSourceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:54" hostname="a4f5539b9e16" time="0.965">
+  <properties/>
+  <testcase name="confidentLinesDriveTheWarning" classname="com.lyne.adas.l1.fusion.LaneSourceTest" time="0.041"/>
+  <testcase name="slowDriftOverPaintedLineWarnsEndToEnd" classname="com.lyne.adas.l1.fusion.LaneSourceTest" time="0.596"/>
+  <testcase name="weakLinesFallBackToRoadPath" classname="com.lyne.adas.l1.fusion.LaneSourceTest" time="0.007"/>
+  <testcase name="unknownSpeedNoWarning" classname="com.lyne.adas.l1.fusion.LaneSourceTest" time="0.002"/>
+  <testcase name="noLanesNoWarning" classname="com.lyne.adas.l1.fusion.LaneSourceTest" time="0.0"/>
+  <testcase name="unmarkedRoadNeverWarnsEndToEnd" classname="com.lyne.adas.l1.fusion.LaneSourceTest" time="0.319"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

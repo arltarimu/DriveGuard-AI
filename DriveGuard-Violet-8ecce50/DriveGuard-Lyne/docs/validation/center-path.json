@@ -1,0 +1,16 @@
+{
+  "priorpath": {
+    "paired": 60,
+    "displayed": 36,
+    "missing": 24,
+    "within10": 36,
+    "mean_error_px": 1.69
+  },
+  "paired": {
+    "paired": 60,
+    "displayed": 42,
+    "missing": 18,
+    "within10": 42,
+    "mean_error_px": 1.894
+  }
+}

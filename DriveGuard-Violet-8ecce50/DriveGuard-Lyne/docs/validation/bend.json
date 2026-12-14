@@ -1,0 +1,108 @@
+{
+  "baseline": {
+    "hard-point-results.csv": {
+      "n": 26,
+      "within_tolerance": 21,
+      "outside_tolerance": 5,
+      "max_px": 55.49
+    },
+    "holdout-point-results.csv": {
+      "n": 20,
+      "within_tolerance": 16,
+      "missing": 4,
+      "max_px": 5.25
+    },
+    "point-results.csv": {
+      "n": 64,
+      "missing": 14,
+      "within_tolerance": 47,
+      "outside_tolerance": 3,
+      "max_px": 35.47
+    }
+  },
+  "experiment": {
+    "hard-point-results.csv": {
+      "n": 26,
+      "within_tolerance": 18,
+      "missing": 8,
+      "max_px": 6.62
+    },
+    "holdout-point-results.csv": {
+      "n": 20,
+      "within_tolerance": 15,
+      "missing": 5,
+      "max_px": 8.61
+    },
+    "point-results.csv": {
+      "n": 64,
+      "missing": 23,
+      "within_tolerance": 41,
+      "max_px": 5.08
+    }
+  },
+  "penalty": {
+    "hard-point-results.csv": {
+      "n": 26,
+      "within_tolerance": 20,
+      "missing": 4,
+      "outside_tolerance": 2,
+      "max_px": 55.49
+    },
+    "holdout-point-results.csv": {
+      "n": 20,
+      "within_tolerance": 17,
+      "missing": 3,
+      "max_px": 8.61
+    },
+    "point-results.csv": {
+      "n": 64,
+      "missing": 18,
+      "within_tolerance": 46,
+      "max_px": 5.08
+    }
+  },
+  "soft": {
+    "hard-point-results.csv": {
+      "n": 26,
+      "within_tolerance": 20,
+      "missing": 3,
+      "outside_tolerance": 3,
+      "max_px": 55.49
+    },
+    "holdout-point-results.csv": {
+      "n": 20,
+      "within_tolerance": 16,
+      "missing": 4,
+      "max_px": 5.25
+    },
+    "point-results.csv": {
+      "n": 64,
+      "missing": 14,
+      "within_tolerance": 49,
+      "outside_tolerance": 1,
+      "max_px": 21.68
+    }
+  },
+  "wider": {
+    "hard-point-results.csv": {
+      "n": 26,
+      "within_tolerance": 20,
+      "missing": 3,
+      "outside_tolerance": 3,
+      "max_px": 55.49
+    },
+    "holdout-point-results.csv": {
+      "n": 20,
+      "within_tolerance": 16,
+      "missing": 4,
+      "max_px": 5.25
+    },
+    "point-results.csv": {
+      "n": 64,
+      "missing": 14,
+      "within_tolerance": 49,
+      "outside_tolerance": 1,
+      "max_px": 21.68
+    }
+  }
+}

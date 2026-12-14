@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>DriveGuard AI · 차선 검토</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(12px,3vw,40px);max-width:1120px;background:#070e15;color:#e5edf6;font:15px/1.6 system-ui,sans-serif}h1{font-size:clamp(21px,4vw,34px);letter-spacing:-.04em;margin:3px 0 10px}small{color:#69ead5;letter-spacing:.18em}header,nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}button,select{background:#182936;color:#f1f8ff;padding:10px 14px;border:1px solid #314754;border-radius:9px;font:inherit;cursor:pointer}button:hover{border-color:#73ddcf}#play{background:#75ead3;color:#10232d;font-weight:700}input{flex:1;min-width:110px;accent-color:#67d9c8}section{border:1px solid #2d414f;border-radius:16px;background:#0b1822;margin:18px 0;padding:14px}canvas{display:block;width:100%;height:auto}p,footer{color:#afc2d0}strong{color:#92f7e2}output{font-variant-numeric:tabular-nums}span{white-space:nowrap}p{max-width:76ch}#status{color:#f7d9a2}
+</style>
+<header><div><small>DRIVEGUARD AI　/　REPLAY</small><h1>곡선 차선 검토</h1></div><select id="clip" aria-label="평가 영상"></select></header>
+<p>주행 영상 8개의 실제 검출 좌표입니다. 원본 영상과 앱 화면은 포함하지 않았습니다. 차선 중앙은 양쪽 경계가 함께 관측된 범위에서만 표시합니다.</p>
+<section><header><strong id="status"></strong><output id="time"></output></header>
+<canvas id="plot" width="1440" height="528" aria-label="화면 하단 도로 영역의 검출 경계와 차선 중앙"></canvas>
+<footer><span style="color:#85ecdb">━ 차선 후보</span><span>┄ 차선 중앙</span><span style="color:#fff">＋ 수동 기준점</span><span style="color:#ffb35a">○ 10px 초과</span><span style="color:#ff889b">○ 누락</span></footer></section>
+<nav><button id="play">재생</button><button id="prev" aria-label="이전 표본">‹</button><input id="seek" aria-label="표본 선택" type="range" min="0" step="1"><button id="next" aria-label="다음 표본">›</button><button id="marked">다음 기준점</button></nav>
+<p id="detail"></p><p>좌표 기준은 480 × 270이며 도로가 있는 하단 부분을 확대했습니다. 재생은 0.25초 요청 간격의 표본 순서입니다. 중앙 띠의 폭은 시각화용이며 실제 차량 폭이나 주행 가능 영역을 나타내지 않습니다.</p>
+<script>
+const data=/*DATA*/{};
+const el=id=>document.getElementById(id),clip=el('clip'),seek=el('seek'),ctx=el('plot').getContext('2d');
+for(const k of Object.keys(data)) clip.add(new Option(k,k));
+let timer=null;
+function stroke(points,color,width,fill=false){
+ ctx.beginPath();let on=false;
+ for(const p of points){if(!p){on=false;continue}if(on)ctx.lineTo(...p);else ctx.moveTo(...p);on=true}
+ if(fill){ctx.closePath();ctx.fillStyle=color;ctx.fill()}else{ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()}
+}
+function show(){
+ const list=data[clip.value],n=+seek.value,f=list[n];
+ ctx.setTransform(3,0,0,3,0,-282);ctx.clearRect(0,94,480,176);
+ for(let x=0;x<=480;x+=40)stroke([[x,94],[x,270]],'#203442',.4);
+ for(let y=110;y<=269;y+=20)stroke([[0,y],[480,y]],'#203442',.4);
+ stroke(f.band,'#29897c',1,true);
+ for(const side of [f.l,f.r])stroke(side,'#85ecdb',1.6);
+ ctx.setLineDash([5,3]);stroke(f.c,'#fff',1);ctx.setLineDash([]);
+ for(const [x,y,state] of f.marks){
+  stroke([[x-3,y],[x+3,y],null,[x,y-3],[x,y+3]],'#fff',1);
+  if(state!=='within_tolerance'){ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.strokeStyle=state==='missing'?'#ff889b':'#ffb35a';ctx.stroke()}
+ }
+ el('time').textContent=f.t.toFixed(3)+' s　·　'+(n+1)+' / '+list.length;
+ el('status').textContent=f.limit?'시야 제한 · 판단 보류':f.boost?'저조도 · 중앙 보류':f.c.length?'차선 중앙 후보':'차선 중앙 판단 보류';
+ const m=f.marks;
+ el('detail').textContent=m.length?'이 시점의 수동 기준점 '+m.length+'개 중 '+m.filter(p=>p[2]==='within_tolerance').length+'개가 오차 10px 이내입니다.':'이 시점에는 수동 기준점이 없습니다.';
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='재생'}
+function step(delta){seek.value=+seek.value+delta;show()}
+function marked(){stop();const list=data[clip.value];for(let j=1;j<=list.length;j++){let i=(+seek.value+j)%list.length;if(list[i].marks.length){seek.value=i;break}}show()}
+clip.onchange=()=>{stop();seek.max=data[clip.value].length-1;seek.value=0;marked()};
+el('marked').onclick=marked;
+el('play').onclick=()=>{if(timer){stop();return}if(+seek.value===+seek.max){seek.value=0;show()}el('play').textContent='정지';timer=setInterval(()=>{step(1);if(+seek.value===+seek.max)stop()},250)};
+el('next').onclick=()=>{stop();step(1)};el('prev').onclick=()=>{stop();step(-1)};seek.oninput=()=>{stop();show()};
+clip.value='curves';clip.onchange();
+</script></html>

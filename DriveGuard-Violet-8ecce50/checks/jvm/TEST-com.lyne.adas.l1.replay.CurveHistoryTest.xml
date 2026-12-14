@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.replay.CurveHistoryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:56" hostname="a4f5539b9e16" time="0.021">
+  <properties/>
+  <testcase name="onlySmallCurrentObservationsBlend" classname="com.lyne.adas.l1.replay.CurveHistoryTest" time="0.004"/>
+  <testcase name="steepYellowDoesNotGenerateOppositeEdge" classname="com.lyne.adas.l1.replay.CurveHistoryTest" time="0.016"/>
+  <testcase name="timeGapsAndLimitsReset" classname="com.lyne.adas.l1.replay.CurveHistoryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

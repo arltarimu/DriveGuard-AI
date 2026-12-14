@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.perf.DutyCycleTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:56" hostname="a4f5539b9e16" time="0.003">
+  <properties/>
+  <testcase name="pullingAwayRestoresTheRateAtOnce" classname="com.lyne.adas.l1.perf.DutyCycleTest" time="0.002"/>
+  <testcase name="losingGpsWhileStoppedGoesBackToFullRate" classname="com.lyne.adas.l1.perf.DutyCycleTest" time="0.0"/>
+  <testcase name="stoppedOnlyAfterHoldingStill" classname="com.lyne.adas.l1.perf.DutyCycleTest" time="0.0"/>
+  <testcase name="unknownSpeedRunsAtFullRate" classname="com.lyne.adas.l1.perf.DutyCycleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

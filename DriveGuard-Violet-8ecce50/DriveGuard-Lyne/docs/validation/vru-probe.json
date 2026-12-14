@@ -1,0 +1,141 @@
+{
+  "0": {
+    "frames": 41,
+    "crops": 55,
+    "p50_ms": 19.22,
+    "p95_ms": 66.98,
+    "results": {
+      "letterbox": {
+        "Cyclist": {
+          "total": 41,
+          "unique": 1
+        },
+        "Pedestrian": {
+          "total": 3,
+          "matched": 2,
+          "confirmed": 0,
+          "unmatched": 33,
+          "adjacent": 1,
+          "switch": 1,
+          "unique": 1
+        }
+      },
+      "verified": {
+        "Cyclist": {
+          "total": 41,
+          "gained": 17,
+          "matched": 17,
+          "confirmed": 14,
+          "adjacent": 8,
+          "switch": 0,
+          "unmatched": 7,
+          "unique": 1
+        },
+        "Pedestrian": {
+          "total": 3,
+          "matched": 2,
+          "confirmed": 0,
+          "adjacent": 1,
+          "switch": 1,
+          "unmatched": 13,
+          "unique": 1
+        }
+      }
+    }
+  },
+  "20": {
+    "frames": 25,
+    "crops": 4,
+    "p50_ms": 0.01,
+    "p95_ms": 17.53,
+    "results": {
+      "letterbox": {
+        "Pedestrian": {
+          "unmatched": 1
+        }
+      },
+      "verified": {
+        "Pedestrian": {
+          "unmatched": 1
+        }
+      }
+    }
+  },
+  "16": {
+    "frames": 11,
+    "crops": 39,
+    "p50_ms": 95.7,
+    "p95_ms": 134.6,
+    "results": {
+      "letterbox": {
+        "Cyclist": {
+          "total": 5,
+          "unmatched": 1,
+          "unique": 1
+        },
+        "Pedestrian": {
+          "total": 100,
+          "matched": 20,
+          "confirmed": 12,
+          "adjacent": 11,
+          "switch": 0,
+          "unmatched": 1,
+          "unique": 12
+        }
+      },
+      "verified": {
+        "Cyclist": {
+          "total": 5,
+          "gained": 1,
+          "matched": 1,
+          "confirmed": 0,
+          "unmatched": 1,
+          "unique": 1
+        },
+        "Pedestrian": {
+          "total": 100,
+          "matched": 20,
+          "confirmed": 12,
+          "adjacent": 11,
+          "switch": 0,
+          "unmatched": 1,
+          "unique": 12
+        }
+      }
+    }
+  },
+  "17": {
+    "frames": 11,
+    "crops": 15,
+    "p50_ms": 28.13,
+    "p95_ms": 103.78,
+    "results": {
+      "letterbox": {
+        "Pedestrian": {
+          "total": 84,
+          "matched": 5,
+          "confirmed": 0,
+          "unmatched": 1,
+          "unique": 9
+        },
+        "Cyclist": {
+          "total": 11,
+          "unique": 1
+        }
+      },
+      "verified": {
+        "Pedestrian": {
+          "total": 84,
+          "matched": 5,
+          "confirmed": 0,
+          "unmatched": 1,
+          "unique": 9
+        },
+        "Cyclist": {
+          "total": 11,
+          "unique": 1
+        }
+      }
+    }
+  }
+}

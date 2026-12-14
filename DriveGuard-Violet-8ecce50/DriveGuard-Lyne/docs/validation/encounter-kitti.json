@@ -1,0 +1,42 @@
+{
+  "reference3d": {
+    "windows": 23415,
+    "endpoints": 12271,
+    "counts": {
+      "tp": 2,
+      "tn": 12266,
+      "fp": 3,
+      "fn": 0,
+      "skipped_positive": 0,
+      "skipped_negative": 5554,
+      "unknown_future": 5590
+    },
+    "unique_tracks": {
+      "positive": 1,
+      "proposed": 2,
+      "with_false_positive": 2
+    },
+    "mean_endpoint_error_m": 0.529,
+    "hold_mean_endpoint_error_m": 5.335
+  },
+  "box2d": {
+    "windows": 23415,
+    "endpoints": 10824,
+    "counts": {
+      "tp": 0,
+      "tn": 10778,
+      "fp": 44,
+      "fn": 2,
+      "skipped_positive": 0,
+      "skipped_negative": 7001,
+      "unknown_future": 5590
+    },
+    "unique_tracks": {
+      "positive": 1,
+      "proposed": 21,
+      "with_false_positive": 21
+    },
+    "mean_endpoint_error_m": 2.857,
+    "hold_mean_endpoint_error_m": 5.319
+  }
+}

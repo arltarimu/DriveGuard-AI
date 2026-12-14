@@ -1,0 +1,50 @@
+{
+  "frames": 365,
+  "points": 172,
+  "changed_frames_by_field": {
+    "candidate_left": 36,
+    "center_path": 36,
+    "candidate_right": 1
+  },
+  "max_common_shift_px": 0.627,
+  "transitions": {
+    "missing -> missing": 26,
+    "within_tolerance -> within_tolerance": 143,
+    "missing -> within_tolerance": 3
+  },
+  "changed_labels": [
+    {
+      "clip": "bendnext",
+      "request_us": "1000000",
+      "selected_pts_us": "1000000",
+      "y_px": "190",
+      "side": "left",
+      "expected_x_px": "214",
+      "before": "missing",
+      "after": "within_tolerance",
+      "error_px": "2.73820043208309"
+    },
+    {
+      "clip": "curves",
+      "request_us": "4000000",
+      "selected_pts_us": "4000000",
+      "y_px": "190",
+      "side": "left",
+      "expected_x_px": "202",
+      "before": "missing",
+      "after": "within_tolerance",
+      "error_px": "2.4182204791841286"
+    },
+    {
+      "clip": "yellow",
+      "request_us": "1000000",
+      "selected_pts_us": "1000000",
+      "y_px": "168",
+      "side": "left",
+      "expected_x_px": "218",
+      "before": "missing",
+      "after": "within_tolerance",
+      "error_px": "1.8438965822612658"
+    }
+  ]
+}

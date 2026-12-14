@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.sensors.SpeedEstimatorTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:57" hostname="a4f5539b9e16" time="0.021">
+  <properties/>
+  <testcase name="longOutageGivesUp" classname="com.lyne.adas.l1.sensors.SpeedEstimatorTest" time="0.004"/>
+  <testcase name="resumesCleanlyWhenGpsReturns" classname="com.lyne.adas.l1.sensors.SpeedEstimatorTest" time="0.001"/>
+  <testcase name="uncertaintyGrows" classname="com.lyne.adas.l1.sensors.SpeedEstimatorTest" time="0.01"/>
+  <testcase name="forwardAxisFromLandscapeMount" classname="com.lyne.adas.l1.sensors.SpeedEstimatorTest" time="0.0"/>
+  <testcase name="withoutImuHoldIsShort" classname="com.lyne.adas.l1.sensors.SpeedEstimatorTest" time="0.0"/>
+  <testcase name="tenSecondOutageAtConstantSpeedStaysClose" classname="com.lyne.adas.l1.sensors.SpeedEstimatorTest" time="0.004"/>
+  <testcase name="followsBrakingDuringOutage" classname="com.lyne.adas.l1.sensors.SpeedEstimatorTest" time="0.002"/>
+  <testcase name="outageWithoutBiasLearningStillBounded" classname="com.lyne.adas.l1.sensors.SpeedEstimatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.venv/
+__pycache__/
+*.pyc
+*.mp4
+*.avi
+*.ndjson
+*.apk

@@ -1,0 +1,36 @@
+*.iml
+.gradle/
+.kotlin/
+.idea/
+/local.properties
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+app/build/
+build/
+
+# tooling / editor dirs
+
+# transient scaffolding + capture artifacts
+.build*.log
+.*.log
+.verify.*
+.async.png
+.seg*.png
+.twinlite*
+.train_gtsrb*
+.export_models*
+.setup_py*
+.install_toolchain*
+calibration_image_sample_data_*.npy
+
+# release signing (never commit keys or their passwords)
+keystore.properties
+*.jks
+*.keystore
+
+# training pipeline workspace (datasets, runs, exported models)
+models/train/work/
+__pycache__/

@@ -1,0 +1,30 @@
+{
+  "letterbox": {
+    "boxes": 180,
+    "before_matched": 79,
+    "after_matched": 75,
+    "before_adjacent": 59,
+    "before_returned": 5,
+    "before_returned_changed": 2,
+    "before_reassigned": 5,
+    "after_adjacent": 53,
+    "after_returned": 7,
+    "after_returned_changed": 4,
+    "after_reassigned": 4,
+    "before_adjacent_changed": 1
+  },
+  "verified": {
+    "boxes": 153,
+    "before_matched": 79,
+    "after_matched": 75,
+    "before_adjacent": 59,
+    "before_returned": 5,
+    "before_returned_changed": 2,
+    "before_reassigned": 5,
+    "after_adjacent": 53,
+    "after_returned": 7,
+    "after_returned_changed": 4,
+    "after_reassigned": 4,
+    "before_adjacent_changed": 1
+  }
+}

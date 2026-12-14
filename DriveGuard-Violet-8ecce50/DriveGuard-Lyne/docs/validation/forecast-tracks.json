@@ -1,0 +1,82 @@
+[
+  {
+    "clip": "full-challenge-tracks",
+    "confirmed": 41,
+    "predictions": 25,
+    "comparable": 23,
+    "within10": 23,
+    "median_px": 2.09,
+    "hold_px": 7.06,
+    "improved": 20
+  },
+  {
+    "clip": "full-curves-tracks",
+    "confirmed": 74,
+    "predictions": 19,
+    "comparable": 18,
+    "within10": 18,
+    "median_px": 1.71,
+    "hold_px": 6.06,
+    "improved": 15
+  },
+  {
+    "clip": "full-pedestrian-tracks",
+    "confirmed": 476,
+    "predictions": 125,
+    "comparable": 111,
+    "within10": 105,
+    "median_px": 4.42,
+    "hold_px": 10.48,
+    "improved": 98
+  },
+  {
+    "clip": "full-road-tracks",
+    "confirmed": 27,
+    "predictions": 9,
+    "comparable": 9,
+    "within10": 9,
+    "median_px": 2.81,
+    "hold_px": 4.21,
+    "improved": 5
+  },
+  {
+    "clip": "nano-challenge-tracks",
+    "confirmed": 38,
+    "predictions": 28,
+    "comparable": 26,
+    "within10": 25,
+    "median_px": 2.3,
+    "hold_px": 7.01,
+    "improved": 22
+  },
+  {
+    "clip": "nano-curves-tracks",
+    "confirmed": 78,
+    "predictions": 16,
+    "comparable": 16,
+    "within10": 16,
+    "median_px": 1.21,
+    "hold_px": 7.03,
+    "improved": 13
+  },
+  {
+    "clip": "nano-pedestrian-tracks",
+    "confirmed": 382,
+    "predictions": 104,
+    "comparable": 88,
+    "within10": 82,
+    "median_px": 4.41,
+    "hold_px": 9.47,
+    "improved": 71
+  },
+  {
+    "clip": "nano-road-tracks",
+    "confirmed": 25,
+    "predictions": 3,
+    "comparable": 3,
+    "within10": 3,
+    "median_px": 3.12,
+    "hold_px": 3.9,
+    "improved": 1
+  }
+]

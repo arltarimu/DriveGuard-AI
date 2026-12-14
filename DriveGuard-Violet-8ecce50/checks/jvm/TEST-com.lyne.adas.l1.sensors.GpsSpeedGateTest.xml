@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.sensors.GpsSpeedGateTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:57" hostname="a4f5539b9e16" time="0.001">
+  <properties/>
+  <testcase name="indoorSpikeIsRateLimited" classname="com.lyne.adas.l1.sensors.GpsSpeedGateTest" time="0.0"/>
+  <testcase name="weakFixIsIgnored" classname="com.lyne.adas.l1.sensors.GpsSpeedGateTest" time="0.0"/>
+  <testcase name="hardBrakingPassesThrough" classname="com.lyne.adas.l1.sensors.GpsSpeedGateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

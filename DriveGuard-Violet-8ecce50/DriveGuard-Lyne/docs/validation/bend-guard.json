@@ -1,0 +1,79 @@
+{
+  "reasons": {
+    "end-point-results.csv": {
+      "n": 18,
+      "missing": 14,
+      "within_tolerance": 3,
+      "outside_tolerance": 1,
+      "max_px": 120.41
+    },
+    "final-point-results.csv": {
+      "n": 16,
+      "within_tolerance": 16,
+      "max_px": 8.09
+    },
+    "hard-point-results.csv": {
+      "n": 26,
+      "within_tolerance": 21,
+      "missing": 3,
+      "outside_tolerance": 2,
+      "max_px": 43.14
+    },
+    "holdout-point-results.csv": {
+      "n": 20,
+      "within_tolerance": 17,
+      "missing": 3,
+      "max_px": 3.0
+    },
+    "next-point-results.csv": {
+      "n": 28,
+      "outside_tolerance": 2,
+      "missing": 10,
+      "within_tolerance": 16,
+      "max_px": 58.59
+    },
+    "point-results.csv": {
+      "n": 64,
+      "missing": 12,
+      "within_tolerance": 52,
+      "max_px": 5.34
+    }
+  },
+  "bendguard": {
+    "end-point-results.csv": {
+      "n": 18,
+      "missing": 11,
+      "within_tolerance": 7,
+      "max_px": 8.38
+    },
+    "final-point-results.csv": {
+      "n": 16,
+      "within_tolerance": 16,
+      "max_px": 8.09
+    },
+    "hard-point-results.csv": {
+      "n": 26,
+      "within_tolerance": 23,
+      "missing": 3,
+      "max_px": 5.22
+    },
+    "holdout-point-results.csv": {
+      "n": 20,
+      "within_tolerance": 17,
+      "missing": 3,
+      "max_px": 3.0
+    },
+    "next-point-results.csv": {
+      "n": 28,
+      "missing": 11,
+      "within_tolerance": 17,
+      "max_px": 9.73
+    },
+    "point-results.csv": {
+      "n": 64,
+      "missing": 12,
+      "within_tolerance": 52,
+      "max_px": 5.34
+    }
+  }
+}

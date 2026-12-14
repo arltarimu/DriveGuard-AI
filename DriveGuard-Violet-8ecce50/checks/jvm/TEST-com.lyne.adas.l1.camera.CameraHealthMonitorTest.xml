@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.camera.CameraHealthMonitorTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:53" hostname="a4f5539b9e16" time="0.06">
+  <properties/>
+  <testcase name="horizonFormulaMatchesGeometry" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.002"/>
+  <testcase name="unknownPitchIsNotMisaligned" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.001"/>
+  <testcase name="mountCheckDisabledInVideoMode" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.0"/>
+  <testcase name="suppressFcwRemovesFcwAndFallsBackToNextFeature" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.006"/>
+  <testcase name="recentDaylightFramesOverrideDarkAmbientSensor" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.001"/>
+  <testcase name="normalMountIsFine" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.0"/>
+  <testcase name="frameStatsRespectsRowStride" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.004"/>
+  <testcase name="suppressFcwAloneLeavesNoMasterAlert" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.0"/>
+  <testcase name="normalSceneIsNotSuspicious" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.0"/>
+  <testcase name="frameStatsUniformVsTextured" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.03"/>
+  <testcase name="rolledMountFlagsAfterFiveSeconds" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.001"/>
+  <testcase name="darkRoadAtNightIsNotBlocked" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.001"/>
+  <testcase name="shortDropoutDoesNotBlock" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.0"/>
+  <testcase name="coveredLensInDaylightBlocksAfterThreeSeconds" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.009"/>
+  <testcase name="uniformBrightFrameBlocksEvenAtNight" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.0"/>
+  <testcase name="cameraPointingAtDashboardFlagsHorizon" classname="com.lyne.adas.l1.camera.CameraHealthMonitorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

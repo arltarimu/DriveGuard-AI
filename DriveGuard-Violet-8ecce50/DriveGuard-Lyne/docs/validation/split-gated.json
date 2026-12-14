@@ -1,0 +1,61 @@
+{
+  "0": {
+    "frames": 41,
+    "crops": 0,
+    "peak": 0,
+    "mean_ms": 0.075,
+    "p95_ms": 0.054,
+    "active_ms": null
+  },
+  "15": {
+    "frames": 7,
+    "crops": 0,
+    "peak": 0,
+    "mean_ms": 0.013,
+    "p95_ms": 0.015,
+    "active_ms": []
+  },
+  "16": {
+    "frames": 11,
+    "crops": 1,
+    "peak": 1,
+    "mean_ms": 2.794,
+    "p95_ms": 15.194,
+    "active_ms": [
+      30.25
+    ]
+  },
+  "17": {
+    "frames": 11,
+    "crops": 6,
+    "peak": 1,
+    "mean_ms": 12.216,
+    "p95_ms": 25.023,
+    "active_ms": [
+      23.0,
+      19.92,
+      23.82,
+      19.36,
+      26.22,
+      21.89
+    ]
+  },
+  "20": {
+    "frames": 25,
+    "crops": 0,
+    "peak": 0,
+    "mean_ms": 0.014,
+    "p95_ms": 0.018,
+    "active_ms": []
+  },
+  "total": {
+    "gated": {
+      "frames": 95,
+      "crops": 7,
+      "peak": 1,
+      "mean_ms": 1.775,
+      "p95_ms": 20.515,
+      "active_ms": null
+    }
+  }
+}

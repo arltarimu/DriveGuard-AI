@@ -1,0 +1,191 @@
+{
+  "letterbox": {
+    "0": {
+      "counts": {
+        "unmatched_all_ranges": 65,
+        "eligible": 123,
+        "matched": 57,
+        "retained": 57,
+        "adjacent": 48,
+        "id_change": 5,
+        "still_missing": 66
+      },
+      "reasons": {
+        "different_group": 14,
+        "no_close_candidate": 40,
+        "partial_overlap": 11,
+        "weak_candidate": 1
+      },
+      "missed_classes": {
+        "Cyclist": 40,
+        "Pedestrian": 1,
+        "Van": 25
+      }
+    },
+    "20": {
+      "counts": {
+        "eligible": 198,
+        "matched": 122,
+        "retained": 122,
+        "still_missing": 76,
+        "adjacent": 116,
+        "id_change": 0,
+        "unmatched_all_ranges": 7
+      },
+      "reasons": {
+        "weak_candidate": 4,
+        "partial_overlap": 52,
+        "no_close_candidate": 20
+      },
+      "missed_classes": {
+        "Car": 73,
+        "Van": 3
+      }
+    }
+  },
+  "tiles": {
+    "0": {
+      "counts": {
+        "unmatched_all_ranges": 68,
+        "eligible": 123,
+        "matched": 66,
+        "retained": 55,
+        "lost": 2,
+        "adjacent": 56,
+        "id_change": 5,
+        "still_missing": 55,
+        "added": 11
+      },
+      "reasons": {
+        "different_group": 19,
+        "no_close_candidate": 28,
+        "weak_candidate": 2,
+        "partial_overlap": 7,
+        "strong_candidate": 1
+      },
+      "missed_classes": {
+        "Cyclist": 41,
+        "Pedestrian": 1,
+        "Van": 15
+      }
+    },
+    "20": {
+      "counts": {
+        "eligible": 198,
+        "matched": 136,
+        "retained": 121,
+        "added": 15,
+        "still_missing": 61,
+        "adjacent": 127,
+        "id_change": 0,
+        "lost": 1,
+        "unmatched_all_ranges": 3
+      },
+      "reasons": {
+        "partial_overlap": 49,
+        "no_close_candidate": 6,
+        "weak_candidate": 7
+      },
+      "missed_classes": {
+        "Car": 60,
+        "Van": 2
+      }
+    }
+  },
+  "combined": {
+    "0": {
+      "counts": {
+        "unmatched_all_ranges": 93,
+        "eligible": 123,
+        "matched": 63,
+        "retained": 55,
+        "adjacent": 50,
+        "id_change": 8,
+        "still_missing": 58,
+        "added": 8,
+        "lost": 2
+      },
+      "reasons": {
+        "different_group": 19,
+        "no_close_candidate": 30,
+        "partial_overlap": 9,
+        "strong_candidate": 2
+      },
+      "missed_classes": {
+        "Cyclist": 40,
+        "Pedestrian": 1,
+        "Van": 19
+      }
+    },
+    "20": {
+      "counts": {
+        "eligible": 198,
+        "matched": 137,
+        "retained": 122,
+        "added": 15,
+        "still_missing": 61,
+        "adjacent": 128,
+        "id_change": 0,
+        "unmatched_all_ranges": 8
+      },
+      "reasons": {
+        "partial_overlap": 49,
+        "no_close_candidate": 10,
+        "weak_candidate": 2
+      },
+      "missed_classes": {
+        "Car": 59,
+        "Van": 2
+      }
+    }
+  },
+  "triple": {
+    "0": {
+      "counts": {
+        "unmatched_all_ranges": 69,
+        "eligible": 123,
+        "matched": 61,
+        "retained": 55,
+        "lost": 2,
+        "adjacent": 54,
+        "id_change": 2,
+        "still_missing": 60,
+        "added": 6
+      },
+      "reasons": {
+        "different_group": 25,
+        "weak_candidate": 5,
+        "no_close_candidate": 26,
+        "partial_overlap": 5,
+        "strong_candidate": 1
+      },
+      "missed_classes": {
+        "Cyclist": 41,
+        "Pedestrian": 2,
+        "Van": 19
+      }
+    },
+    "20": {
+      "counts": {
+        "eligible": 198,
+        "matched": 149,
+        "retained": 120,
+        "lost": 2,
+        "added": 29,
+        "still_missing": 47,
+        "adjacent": 140,
+        "id_change": 0,
+        "unmatched_all_ranges": 3
+      },
+      "reasons": {
+        "weak_candidate": 4,
+        "partial_overlap": 42,
+        "no_close_candidate": 3
+      },
+      "missed_classes": {
+        "Car": 46,
+        "Van": 3
+      }
+    }
+  }
+}

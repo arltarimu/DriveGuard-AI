@@ -1,0 +1,312 @@
+{
+  "0": {
+    "pairs": 41,
+    "stereo_ms_p50": 437.87,
+    "results": {
+      "reference_box": {
+        "counts": {
+          "eligible": 123,
+          "rejected": 27
+        },
+        "objects": 4,
+        "center_relative": {
+          "n": 96,
+          "mae": 0.072,
+          "bias": -0.069,
+          "p95": 0.29
+        },
+        "center_m": {
+          "n": 96,
+          "mae": 1.237,
+          "bias": -1.148,
+          "p95": 3.889
+        },
+        "front_bound_m": {
+          "n": 96,
+          "mae": 1.671,
+          "bias": 0.654,
+          "p95": 4.618
+        },
+        "closing_mps": {
+          "n": 61,
+          "mae": 0.192,
+          "bias": -0.046,
+          "p95": 0.9
+        },
+        "no_center_overlap_m": {
+          "n": 90,
+          "mae": 0.65,
+          "bias": -0.562,
+          "p95": 1.67
+        },
+        "near_center_m": {
+          "n": 49,
+          "mae": 0.385,
+          "bias": -0.381,
+          "p95": 1.636
+        },
+        "far_center_m": {
+          "n": 47,
+          "mae": 2.126,
+          "bias": -1.947,
+          "p95": 11.207
+        }
+      },
+      "letterbox": {
+        "counts": {
+          "eligible": 123,
+          "rejected": 15,
+          "missing_track": 66
+        },
+        "objects": 4,
+        "center_relative": {
+          "n": 42,
+          "mae": 0.099,
+          "bias": -0.098,
+          "p95": 0.237
+        },
+        "center_m": {
+          "n": 42,
+          "mae": 1.554,
+          "bias": -1.538,
+          "p95": 1.91
+        },
+        "front_bound_m": {
+          "n": 42,
+          "mae": 1.375,
+          "bias": 0.776,
+          "p95": 2.436
+        },
+        "closing_mps": {
+          "n": 20,
+          "mae": 0.279,
+          "bias": -0.109,
+          "p95": 0.664
+        },
+        "no_center_overlap_m": {
+          "n": 40,
+          "mae": 1.253,
+          "bias": -1.236,
+          "p95": 1.891
+        },
+        "near_center_m": {
+          "n": 11,
+          "mae": 1.444,
+          "bias": -1.422,
+          "p95": 1.968
+        },
+        "far_center_m": {
+          "n": 31,
+          "mae": 1.594,
+          "bias": -1.58,
+          "p95": 1.831
+        }
+      },
+      "tiles": {
+        "counts": {
+          "eligible": 123,
+          "missing_track": 57,
+          "rejected": 19
+        },
+        "objects": 3,
+        "center_relative": {
+          "n": 47,
+          "mae": 0.093,
+          "bias": -0.09,
+          "p95": 0.228
+        },
+        "center_m": {
+          "n": 47,
+          "mae": 1.618,
+          "bias": -1.54,
+          "p95": 1.999
+        },
+        "front_bound_m": {
+          "n": 47,
+          "mae": 1.763,
+          "bias": 0.845,
+          "p95": 3.31
+        },
+        "closing_mps": {
+          "n": 18,
+          "mae": 0.257,
+          "bias": -0.131,
+          "p95": 0.664
+        },
+        "no_center_overlap_m": {
+          "n": 46,
+          "mae": 1.651,
+          "bias": -1.571,
+          "p95": 2.007
+        },
+        "near_center_m": {
+          "n": 9,
+          "mae": 1.543,
+          "bias": -1.522,
+          "p95": 1.983
+        },
+        "far_center_m": {
+          "n": 38,
+          "mae": 1.636,
+          "bias": -1.544,
+          "p95": 3.175
+        }
+      }
+    }
+  },
+  "20": {
+    "pairs": 25,
+    "stereo_ms_p50": 441.65,
+    "results": {
+      "reference_box": {
+        "counts": {
+          "eligible": 198,
+          "rejected": 47
+        },
+        "objects": 10,
+        "center_relative": {
+          "n": 151,
+          "mae": 0.159,
+          "bias": -0.159,
+          "p95": 0.592
+        },
+        "center_m": {
+          "n": 151,
+          "mae": 3.819,
+          "bias": -3.819,
+          "p95": 19.351
+        },
+        "front_bound_m": {
+          "n": 151,
+          "mae": 2.823,
+          "bias": -1.928,
+          "p95": 17.446
+        },
+        "closing_mps": {
+          "n": 108,
+          "mae": 0.203,
+          "bias": -0.002,
+          "p95": 0.887
+        },
+        "no_center_overlap_m": {
+          "n": 98,
+          "mae": 1.369,
+          "bias": -1.369,
+          "p95": 1.671
+        },
+        "near_center_m": {
+          "n": 46,
+          "mae": 1.531,
+          "bias": -1.531,
+          "p95": 1.727
+        },
+        "far_center_m": {
+          "n": 105,
+          "mae": 4.821,
+          "bias": -4.821,
+          "p95": 19.569
+        }
+      },
+      "letterbox": {
+        "counts": {
+          "eligible": 198,
+          "rejected": 10,
+          "missing_track": 76
+        },
+        "objects": 5,
+        "center_relative": {
+          "n": 112,
+          "mae": 0.088,
+          "bias": -0.088,
+          "p95": 0.166
+        },
+        "center_m": {
+          "n": 112,
+          "mae": 1.333,
+          "bias": -1.333,
+          "p95": 1.653
+        },
+        "front_bound_m": {
+          "n": 112,
+          "mae": 0.533,
+          "bias": 0.533,
+          "p95": 1.018
+        },
+        "closing_mps": {
+          "n": 92,
+          "mae": 0.152,
+          "bias": -0.025,
+          "p95": 0.432
+        },
+        "no_center_overlap_m": {
+          "n": 112,
+          "mae": 1.333,
+          "bias": -1.333,
+          "p95": 1.653
+        },
+        "near_center_m": {
+          "n": 47,
+          "mae": 1.496,
+          "bias": -1.496,
+          "p95": 1.704
+        },
+        "far_center_m": {
+          "n": 65,
+          "mae": 1.215,
+          "bias": -1.215,
+          "p95": 1.522
+        }
+      },
+      "tiles": {
+        "counts": {
+          "eligible": 198,
+          "rejected": 16,
+          "missing_track": 62
+        },
+        "objects": 7,
+        "center_relative": {
+          "n": 120,
+          "mae": 0.089,
+          "bias": -0.089,
+          "p95": 0.168
+        },
+        "center_m": {
+          "n": 120,
+          "mae": 1.408,
+          "bias": -1.408,
+          "p95": 1.654
+        },
+        "front_bound_m": {
+          "n": 120,
+          "mae": 0.636,
+          "bias": 0.469,
+          "p95": 1.315
+        },
+        "closing_mps": {
+          "n": 94,
+          "mae": 0.157,
+          "bias": -0.01,
+          "p95": 0.444
+        },
+        "no_center_overlap_m": {
+          "n": 115,
+          "mae": 1.33,
+          "bias": -1.33,
+          "p95": 1.653
+        },
+        "near_center_m": {
+          "n": 46,
+          "mae": 1.518,
+          "bias": -1.518,
+          "p95": 1.703
+        },
+        "far_center_m": {
+          "n": 74,
+          "mae": 1.339,
+          "bias": -1.339,
+          "p95": 1.535
+        }
+      }
+    }
+  }
+}

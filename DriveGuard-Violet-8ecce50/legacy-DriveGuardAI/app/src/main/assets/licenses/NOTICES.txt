@@ -1,0 +1,7 @@
+DriveGuard AI includes Google TensorFlow EfficientDet Lite0 detection metadata v1 weights and labels.
+Copyright belongs to the respective upstream contributors. License: Apache License 2.0.
+https://www.kaggle.com/models/tensorflow/efficientdet/TfLite/lite0-detection-metadata/1
+The model file is included unmodified.
+This app uses Google LiteRT, AndroidX Activity, AndroidX CameraX and their Apache-2.0 dependencies.
+https://github.com/google-ai-edge/LiteRT
+https://android.googlesource.com/platform/frameworks/support/

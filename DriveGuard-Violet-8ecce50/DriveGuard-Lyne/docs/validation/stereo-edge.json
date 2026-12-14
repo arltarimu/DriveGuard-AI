@@ -1,0 +1,102 @@
+{
+  "0": {
+    "pairs": 41,
+    "eligible": 123,
+    "matched": 57,
+    "results": {
+      "retry": {
+        "ms_p50": 79.5,
+        "ms_p95": 171.89,
+        "rejected": 3,
+        "center_m": {
+          "n": 54,
+          "mae": 1.368,
+          "bias": -1.328,
+          "p95": 1.892
+        },
+        "paired_m": {
+          "n": 43,
+          "mae": 1.564,
+          "bias": -1.549,
+          "p95": 1.908
+        },
+        "lost": 0,
+        "added": 11,
+        "closing_mps": {
+          "n": 28,
+          "mae": 0.427,
+          "bias": -0.006,
+          "p95": 1.092
+        },
+        "crop_paired_m": {
+          "n": 43,
+          "mae": 1.564,
+          "bias": -1.549,
+          "p95": 1.908
+        },
+        "added_errors": {
+          "n": 11,
+          "mae": 0.602,
+          "bias": -0.464,
+          "p95": 1.378
+        },
+        "added_closing_mps": {
+          "n": 7,
+          "mae": 0.872,
+          "bias": 0.298,
+          "p95": 1.29
+        }
+      }
+    }
+  },
+  "20": {
+    "pairs": 25,
+    "eligible": 198,
+    "matched": 122,
+    "results": {
+      "retry": {
+        "ms_p50": 100.98,
+        "ms_p95": 154.42,
+        "rejected": 0,
+        "center_m": {
+          "n": 122,
+          "mae": 1.274,
+          "bias": -1.204,
+          "p95": 1.652
+        },
+        "paired_m": {
+          "n": 112,
+          "mae": 1.336,
+          "bias": -1.336,
+          "p95": 1.653
+        },
+        "lost": 0,
+        "added": 10,
+        "closing_mps": {
+          "n": 98,
+          "mae": 0.207,
+          "bias": -0.089,
+          "p95": 0.968
+        },
+        "crop_paired_m": {
+          "n": 112,
+          "mae": 1.336,
+          "bias": -1.336,
+          "p95": 1.653
+        },
+        "added_errors": {
+          "n": 10,
+          "mae": 0.572,
+          "bias": 0.277,
+          "p95": 1.066
+        },
+        "added_closing_mps": {
+          "n": 6,
+          "mae": 1.098,
+          "bias": -1.098,
+          "p95": 1.754
+        }
+      }
+    }
+  }
+}

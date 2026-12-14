@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.fusion.LowLightTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:55" hostname="a4f5539b9e16" time="0.01">
+  <properties/>
+  <testcase name="lumaOfUniformImages" classname="com.lyne.adas.l1.fusion.LowLightTest" time="0.001"/>
+  <testcase name="daylightStaysDayAndNightTurnsOn" classname="com.lyne.adas.l1.fusion.LowLightTest" time="0.001"/>
+  <testcase name="unknownLumaKeepsMode" classname="com.lyne.adas.l1.fusion.LowLightTest" time="0.0"/>
+  <testcase name="nightModeIsMoreConservative" classname="com.lyne.adas.l1.fusion.LowLightTest" time="0.008"/>
+  <testcase name="hysteresisIgnoresHeadlightsAndStreetLights" classname="com.lyne.adas.l1.fusion.LowLightTest" time="0.0"/>
+  <system-out><![CDATA[caution at real TTC: day=2.0666754 night=3.133341; sigma@30m day=3.131626 night=4.4535246
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

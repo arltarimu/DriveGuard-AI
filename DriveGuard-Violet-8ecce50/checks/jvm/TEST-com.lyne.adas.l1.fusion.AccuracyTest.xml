@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.fusion.AccuracyTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:53" hostname="a4f5539b9e16" time="0.609">
+  <properties/>
+  <testcase name="adjacentLaneOvertakeIsSilent" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.02"/>
+  <testcase name="riderAheadMovingWithTrafficIsNotCritical" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.033"/>
+  <testcase name="riderStoppingAheadIsStillCritical" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.009"/>
+  <testcase name="steadyFollowingProducesNoFalseWarnings" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.154"/>
+  <testcase name="gentleApproachWarnsEarly" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.007"/>
+  <testcase name="rangeJitterIsLow" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.007"/>
+  <testcase name="pedestrianInFrontInSlowTrafficIsStillCritical" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.002"/>
+  <testcase name="pedestrianWhileStoppedIsNotAnAlarm" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.002"/>
+  <testcase name="autoCalibrationCorrectsHeight" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.05"/>
+  <testcase name="duplicateClassDetectionsStillWarn" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.003"/>
+  <testcase name="pedestrianWalkingAlongThePavementIsNotCritical" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.001"/>
+  <testcase name="randomTrafficSoak" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.236"/>
+  <testcase name="riderWeavingInSlowTrafficIsNotCritical" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.003"/>
+  <testcase name="pedestrianInPathWarnsInTime" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.003"/>
+  <testcase name="hardBrakingLeadEscalatesInTime" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.017"/>
+  <testcase name="pedestrianAtConstantRangeIsNotCritical" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.004"/>
+  <testcase name="riderAlongsideWithoutGpsIsNotCritical" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.001"/>
+  <testcase name="rangeErrorBeatsWidthOnly" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.034"/>
+  <testcase name="trackSurvivesFastLateralMotionAt7fps" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.003"/>
+  <testcase name="oncomingCarIsNotAForwardCollision" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.001"/>
+  <testcase name="creepingTrafficIsSilent" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.004"/>
+  <testcase name="pedestrianSteppingOutIsWarnedBeforeEnteringThePath" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.003"/>
+  <testcase name="roughRoadBounceIsSilent" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.005"/>
+  <testcase name="roadsideParkedCarIgnored" classname="com.lyne.adas.l1.fusion.AccuracyTest" time="0.002"/>
+  <system-out><![CDATA[stopped rider ahead at 28 km/h: VRU critical at real time-to-reach=1.0205127 s
+steady 30m @8.0fps: v2 FCW events=0  v1 FCW events=10
+steady 30m @15.0fps: v2 FCW events=0  v1 FCW events=112
+steady 30m @30.0fps: v2 FCW events=0  v1 FCW events=514
+gentle approach: caution at real TTC=2.0666754 s
+jitter @30m: v2 sd=1.09 m  v1 sd=5.00 m
+pedestrian ahead at 10 km/h: VRU critical at real time-to-reach=1.214286 s
+auto-cal: configured 1.20 m, true 1.45 m, learned 1.42 m
+duplicate truck/bus detections: caution at real TTC=1.7571429 s
+20-min soak: min true TTC=12.4 s, v2 FCW warnings=0, v1 FCW warnings=626
+pedestrian in path at 36 km/h: VRU critical at real time-to-reach=1.0 s
+hard brake (8 seeds): caution at real TTC=[1.4068645, 1.8833354, 1.7559159, 1.4068645, 1.5181836, 1.8833354, 1.0981997, 1.0981997]
+hard brake (8 seeds): critical at real TTC=[0.8208347, 0.8208347, 1.3000017, 0.8208347, 0.8208347, 1.002633, 1.0981997, 1.002633]
+pedestrian at constant 8 m: VRU critical events=0
+w=1.68 z=8 v2=7.7 | w=1.68 z=12 v2=12.4 | w=1.68 z=18 v2=18.0 | w=1.68 z=25 v2=27.0 | w=1.68 z=35 v2=38.4 | w=1.68 z=45 v2=44.1 | w=1.68 z=60 v2=49.5 | w=1.82 z=8 v2=8.0 | w=1.82 z=12 v2=11.9 | w=1.82 z=18 v2=17.5 | w=1.82 z=25 v2=23.3 | w=1.82 z=35 v2=32.0 | w=1.82 z=45 v2=43.8 | w=1.82 z=60 v2=54.0 | w=2.03 z=8 v2=8.1 | w=2.03 z=12 v2=11.8 | w=2.03 z=18 v2=17.2 | w=2.03 z=25 v2=21.3 | w=2.03 z=35 v2=29.7 | w=2.03 z=45 v2=40.4 | w=2.03 z=60 v2=49.1 | 
+range MAE: v2=2.07 m  v1=7.90 m
+overtaking car at 7 fps: track ids used = 1
+pedestrian stepping out: first warning at lateral 1.9250002 m, time-to-reach 1.575 s
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

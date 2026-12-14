@@ -1,0 +1,408 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 170c9c8..a79ba52 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -9,8 +9,8 @@ android {
+         applicationId = "ai.driveguard"
+         minSdk = 28
+         targetSdk = 35
+-        versionCode = 15
+-        versionName = "0.15.0"
++        versionCode = 16
++        versionName = "0.16.0"
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+     }
+     androidResources { noCompress += "tflite" }
+diff --git a/app/src/main/java/ai/driveguard/FrameCanvas.kt b/app/src/main/java/ai/driveguard/FrameCanvas.kt
+index 10160d5..497dc1d 100644
+--- a/app/src/main/java/ai/driveguard/FrameCanvas.kt
++++ b/app/src/main/java/ai/driveguard/FrameCanvas.kt
+@@ -13,7 +13,10 @@ import android.os.SystemClock
+ import android.util.TypedValue
+ import android.view.View
+ import ai.driveguard.core.Assessment
++import ai.driveguard.core.CameraFrameStamp
+ import ai.driveguard.core.LaneReview
++import ai.driveguard.core.LiveLaneGate
++import ai.driveguard.core.LivePreview
+ import ai.driveguard.core.MarkingColor
+ import ai.driveguard.core.ObservedLaneRibbon
+ import ai.driveguard.core.Visibility
+@@ -28,6 +31,8 @@ class FrameCanvas(context: Context) : View(context) {
+     private var lane: LaneReview? = null
+     private var slices = emptyList<ObservedLaneRibbon.Slice>()
+     private var overlayExpiresMs: Long? = null
++    private var previewStamp: CameraFrameStamp? = null
++    private var analysisStamp: CameraFrameStamp? = null
+     private val laneArea = Path()
+     private val laneStroke = Path()
+     private val centerRibbon = Path()
+@@ -35,16 +40,39 @@ class FrameCanvas(context: Context) : View(context) {
+     private val imageRect = RectF()
+     private val trackRect = RectF()
+ 
+-    fun show(bitmap: Bitmap?, result: Assessment?, laneReview: LaneReview? = null, expiresMs: Long? = null) {
++    fun show(bitmap: Bitmap?, result: Assessment?, laneReview: LaneReview? = null) {
+         frame = bitmap
++        previewStamp = null
++        analysisStamp = null
+         assessment = result
+         lane = laneReview
+         slices = laneReview?.let(ObservedLaneRibbon::slices).orEmpty()
++        overlayExpiresMs = null
++        invalidate()
++    }
++
++    fun showCameraPreview(bitmap: Bitmap, stamp: CameraFrameStamp) {
++        frame = bitmap
++        previewStamp = stamp
++        invalidate()
++    }
++
++    fun showCameraAnalysis(result: Assessment, laneReview: LaneReview?, stamp: CameraFrameStamp) {
++        assessment = result
++        lane = laneReview
++        slices = laneReview?.let(ObservedLaneRibbon::slices).orEmpty()
++        analysisStamp = stamp
++        val expiresMs = stamp.receivedMs + LiveLaneGate.MAX_FRAME_AGE_MS
+         overlayExpiresMs = expiresMs
+         invalidate()
+-        if (expiresMs != null && bitmap != null) {
+-            postInvalidateDelayed((expiresMs - SystemClock.elapsedRealtime()).coerceAtLeast(0))
+-        }
++        postInvalidateDelayed((expiresMs - SystemClock.elapsedRealtime()).coerceAtLeast(0))
++    }
++
++    fun clearCameraAnalysis() {
++        assessment = null
++        analysisStamp = null
++        overlayExpiresMs = null
++        clearLane()
+     }
+ 
+     fun clearLane() {
+@@ -62,7 +90,12 @@ class FrameCanvas(context: Context) : View(context) {
+         val top = (height - image.height * scale) * 0.64f
+         imageRect.set(left, top, left + image.width * scale, top + image.height * scale)
+         canvas.drawBitmap(image, null, imageRect, bitmapPaint)
+-        if (overlayExpiresMs?.let { SystemClock.elapsedRealtime() >= it } == true) return
++        val now = SystemClock.elapsedRealtime()
++        if (overlayExpiresMs?.let { now >= it } == true) return
++        val latest = previewStamp
++        val observed = analysisStamp
++        if ((latest != null || observed != null) &&
++            (latest == null || observed == null || !LivePreview.canOverlay(latest, observed, now))) return
+         lane?.let { drawLane(canvas, it) }
+         val result = assessment ?: return
+         if (result.visibility == Visibility.LIMITED) return
+diff --git a/app/src/main/java/ai/driveguard/MainActivity.kt b/app/src/main/java/ai/driveguard/MainActivity.kt
+index c62291d..18cd9c6 100644
+--- a/app/src/main/java/ai/driveguard/MainActivity.kt
++++ b/app/src/main/java/ai/driveguard/MainActivity.kt
+@@ -45,11 +45,14 @@ import androidx.core.view.WindowInsetsCompat
+ import androidx.core.view.WindowInsetsControllerCompat
+ import androidx.lifecycle.Lifecycle
+ import ai.driveguard.core.CameraInputRecovery
++import ai.driveguard.core.CameraFrameStamp
+ import ai.driveguard.core.ImpactDetector
+ import ai.driveguard.core.LaneDisplayTracker
+ import ai.driveguard.core.LaneReview
+ import ai.driveguard.core.LaneStatus
+ import ai.driveguard.core.LiveLaneGate
++import ai.driveguard.core.LivePreview
++import ai.driveguard.core.LatestFrameSlot
+ import ai.driveguard.core.Perception
+ import ai.driveguard.core.RecordingStore
+ import ai.driveguard.core.RoadObservation
+@@ -65,17 +68,25 @@ import java.io.IOException
+ import java.text.DateFormat
+ import java.util.Date
+ import java.util.concurrent.Executors
++import java.util.concurrent.atomic.AtomicBoolean
+ import kotlin.math.roundToInt
+ 
+ class MainActivity : ComponentActivity() {
+     private enum class Mode { IDLE, REPLAY, CAMERA }
+     private data class FrameAnalysis(val inference: Inference, val world: WorldFrame)
++    private data class CameraImage(val bitmap: Bitmap, val stamp: CameraFrameStamp)
++    private data class CameraObservation(val result: FrameAnalysis, val stamp: CameraFrameStamp)
+     private class CameraAnalysis(val useCase: ImageAnalysis) {
+         @Volatile var lastInputMs = SystemClock.elapsedRealtime()
+-        @Volatile var processing = false
++        @Volatile var inferenceEnabled = true
++        @Volatile var discardBeforeMs = 0L
++        val processing = AtomicBoolean()
++        val previews = LatestFrameSlot<CameraImage>()
++        val observations = LatestFrameSlot<CameraObservation>()
+     }
+     private val ui = Handler(Looper.getMainLooper())
+     private val worker = Executors.newSingleThreadExecutor()
++    private val cameraInputWorker = Executors.newSingleThreadExecutor()
+     private val perception = Perception()
+     private val laneSampler = LaneSampler()
+     private val laneDisplayTracker = LaneDisplayTracker()
+@@ -116,7 +127,8 @@ class MainActivity : ComponentActivity() {
+     @Volatile private var lowLightGamma = false
+     @Volatile private var cameraIntervalUs = 180_000L
+     @Volatile private var cameraAnalysis: CameraAnalysis? = null
+-    private var lastCameraReceivedMs = 0L
++    private var lastCameraPreviewMs = 0L
++    private var lastCameraAnalysisMs = 0L
+     private var currentFrame = 0
+     private var frameCount = 0
+     private var pendingJump: Int? = null
+@@ -252,15 +264,20 @@ class MainActivity : ComponentActivity() {
+             val now = SystemClock.elapsedRealtime()
+             if (mode == Mode.CAMERA && cameraAnalysisActive && current != null &&
+                 CameraInputRecovery.shouldReduceUseCases(videoBound, dashcam.status.activeFile != null,
+-                    current.processing, lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED),
++                    current.processing.get(), lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED),
+                     current.lastInputMs, now)) {
+                 reopenAnalysisOnly(current)
+-            } else if (mode == Mode.CAMERA && cameraAnalysisActive && now - lastCameraReceivedMs > 2_500) {
+-                val reason = if (current?.processing == true) "카메라 분석 지연" else "카메라 프레임 없음"
+-                state.text = "$reason · 판단 불가"
+-                if (cameraLaneReview) support.text = "실시간 차선 보류 · $reason"
+-                frameView.show(null, null)
+-                placeholder.visibility = View.VISIBLE
++            } else if (mode == Mode.CAMERA && cameraAnalysisActive && current != null) {
++                if (now - lastCameraPreviewMs > 2_500) {
++                    state.text = "카메라 프레임 없음 · 판단 불가"
++                    if (cameraLaneReview) support.text = "실시간 차선 보류 · 카메라 프레임 없음"
++                    frameView.show(null, null)
++                    placeholder.visibility = View.VISIBLE
++                } else if (current.inferenceEnabled && now - lastCameraAnalysisMs > 2_500) {
++                    state.text = "카메라 분석 지연 · 판단 불가"
++                    if (cameraLaneReview) support.text = "실시간 차선 보류 · 카메라 분석 지연"
++                }
++                cameraIntervalUs = if (thermalLimited()) 400_000L else 180_000L
+             }
+             if (mode == Mode.CAMERA && impactProtection &&
+                 dashcam.status.phase == DashcamRecorder.Phase.RECORDING) updateRecordingStatus(dashcam.status)
+@@ -548,7 +565,7 @@ class MainActivity : ComponentActivity() {
+ 
+     private fun openCamera() {
+         val token = changeInput(Mode.CAMERA, "카메라 연결 중", "후면 기본 카메라 · 객체 인식")
+-        lastCameraReceivedMs = SystemClock.elapsedRealtime()
++        resetCameraClocks()
+         startSensors()
+         configureVoice()
+         worker.execute { openLog("camera") }
+@@ -589,50 +606,95 @@ class MainActivity : ComponentActivity() {
+         val session = CameraAnalysis(analysis)
+         cameraAnalysis?.useCase?.clearAnalyzer()
+         cameraAnalysis = session
+-        var lastSourceUs = Long.MIN_VALUE
+-        analysis.setAnalyzer(worker) { image ->
++        var lastPreviewMs: Long? = null
++        var lastAnalyzedUs: Long? = null
++        analysis.setAnalyzer(cameraInputWorker) { image ->
+             try {
+-                if (token != generation || cameraAnalysis !== session) return@setAnalyzer
+-                val cameraReceivedMs = SystemClock.elapsedRealtime()
+-                session.processing = true
+-                session.lastInputMs = cameraReceivedMs
+-                val ts = image.imageInfo.timestamp / 1000
+-                if (lastSourceUs != Long.MIN_VALUE && ts - lastSourceUs < cameraIntervalUs) return@setAnalyzer
+-                lastSourceUs = ts
++                if (!currentCamera(token, session)) return@setAnalyzer
++                val receivedMs = SystemClock.elapsedRealtime()
++                session.lastInputMs = receivedMs
++                val intervalMs = if (cameraIntervalUs >= 400_000L) LivePreview.THERMAL_PREVIEW_INTERVAL_MS
++                    else LivePreview.PREVIEW_INTERVAL_MS
++                if (lastPreviewMs?.let { receivedMs - it < intervalMs } == true) return@setAnalyzer
++                val sourceUs = image.imageInfo.timestamp / 1000
+                 val bitmap = image.toBitmap()
+                 val rotation = image.imageInfo.rotationDegrees
+                 val rotated = if (rotation == 0) bitmap else {
+                     Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height,
+                         Matrix().apply { postRotate(rotation.toFloat()) }, true)
+                 }
+-                val result = analyze(rotated, ts, null, false, cameraReceivedMs)
+-                val finished = SystemClock.elapsedRealtime()
+-                ui.post {
+-                    if (token != generation || cameraAnalysis !== session) return@post
+-                    if (SystemClock.elapsedRealtime() - finished > 750) return@post
+-                    lastCameraReceivedMs = finished
+-                    present(rotated, result, "후면 카메라", cameraReceivedMs)
+-                }
+-            } catch (error: Exception) {
+-                ui.post {
+-                    if (token == generation && cameraAnalysis === session) {
+-                        disableCameraAnalysis(analysis, "카메라 분석 실패", error)
++                if (rotated !== bitmap) bitmap.recycle()
++                lastPreviewMs = receivedMs
++                val frame = CameraImage(rotated, CameraFrameStamp(sourceUs, receivedMs, rotated.width, rotated.height, rotation))
++                if (session.previews.offer(frame)) {
++                    ui.post {
++                        val latest = session.previews.take() ?: return@post
++                        if (!currentCamera(token, session) || latest.stamp.receivedMs < session.discardBeforeMs ||
++                            !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@post
++                        if (SystemClock.elapsedRealtime() - latest.stamp.receivedMs > 750) return@post
++                        frameView.showCameraPreview(latest.bitmap, latest.stamp)
++                        lastCameraPreviewMs = latest.stamp.receivedMs
++                        placeholder.visibility = View.GONE
+                     }
+                 }
+-            } catch (error: LinkageError) {
+-                ui.post {
+-                    if (token == generation && cameraAnalysis === session) {
+-                        disableCameraAnalysis(analysis, "AI 실행 환경 오류", error)
+-                    }
++                val due = lastAnalyzedUs?.let { sourceUs < it || sourceUs - it >= cameraIntervalUs } ?: true
++                if (due && session.inferenceEnabled && session.processing.compareAndSet(false, true)) {
++                    lastAnalyzedUs = sourceUs
++                    worker.execute { analyzeCameraImage(token, session, frame) }
+                 }
++            } catch (error: Exception) {
++                reportCameraFailure(token, session, "카메라 프레임 처리 실패", error)
++            } catch (error: LinkageError) {
++                reportCameraFailure(token, session, "카메라 실행 환경 오류", error)
+             } finally {
+-                session.processing = false
+                 image.close()
+             }
+         }
+         return session
+     }
+ 
++    private fun currentCamera(token: Int, session: CameraAnalysis) = token == generation && cameraAnalysis === session
++
++    private fun analyzeCameraImage(token: Int, session: CameraAnalysis, frame: CameraImage) {
++        try {
++            val stamp = frame.stamp
++            if (!currentCamera(token, session) || !session.inferenceEnabled || stamp.receivedMs < session.discardBeforeMs) return
++            if (SystemClock.elapsedRealtime() - stamp.receivedMs >= LiveLaneGate.MAX_FRAME_AGE_MS) return
++            val result = analyze(frame.bitmap, stamp.sourceUs, null, false, stamp.receivedMs)
++            if (session.observations.offer(CameraObservation(result, stamp))) {
++                ui.post {
++                    val observation = session.observations.take() ?: return@post
++                    if (!currentCamera(token, session) || !session.inferenceEnabled ||
++                        observation.stamp.receivedMs < session.discardBeforeMs ||
++                        !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@post
++                    val now = SystemClock.elapsedRealtime()
++                    if (now - observation.stamp.receivedMs >= LiveLaneGate.MAX_FRAME_AGE_MS) return@post
++                    lastCameraAnalysisMs = now
++                    present(null, observation.result, "후면 카메라", observation.stamp)
++                }
++            }
++        } catch (error: Exception) {
++            reportCameraFailure(token, session, "카메라 분석 실패", error, keepPreview = true)
++        } catch (error: LinkageError) {
++            reportCameraFailure(token, session, "AI 실행 환경 오류", error, keepPreview = true)
++        } finally {
++            session.processing.set(false)
++        }
++    }
++
++    private fun reportCameraFailure(token: Int, session: CameraAnalysis, summary: String, error: Throwable,
++                                    keepPreview: Boolean = false) {
++        ui.post {
++            if (currentCamera(token, session)) disableCameraAnalysis(session.useCase, summary, error, keepPreview)
++        }
++    }
++
++    private fun resetCameraClocks() {
++        val now = SystemClock.elapsedRealtime()
++        lastCameraPreviewMs = now
++        lastCameraAnalysisMs = now
++    }
++
+     private fun bindAnalysisOnly(cameraProvider: ProcessCameraProvider, token: Int) {
+         videoBound = false
+         dashcam.attach(null)
+@@ -640,7 +702,7 @@ class MainActivity : ComponentActivity() {
+         worker.execute { perception.reset() }
+         val fallback = createCameraAnalysis(token, ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888)
+         cameraProvider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, fallback.useCase)
+-        lastCameraReceivedMs = SystemClock.elapsedRealtime()
++        resetCameraClocks()
+     }
+ 
+     private fun reopenAnalysisOnly(current: CameraAnalysis) {
+@@ -666,9 +728,18 @@ class MainActivity : ComponentActivity() {
+         return VideoCapture.withOutput(Recorder.Builder().setQualitySelector(quality).build())
+     }
+ 
+-    private fun disableCameraAnalysis(analysis: ImageAnalysis, summary: String, error: Throwable) {
++    private fun disableCameraAnalysis(analysis: ImageAnalysis, summary: String, error: Throwable, keepPreview: Boolean) {
+         android.util.Log.e("DriveGuard", summary, error)
+         if (!cameraAnalysisActive) return
++        if (keepPreview) {
++            cameraAnalysis?.inferenceEnabled = false
++            voice?.stop()
++            laneDisplayTracker.reset()
++            frameView.clearCameraAnalysis()
++            state.text = "$summary · 판단 불가"
++            support.text = "카메라 영상만 표시 중 · 메뉴에서 카메라 다시 연결"
++            return
++        }
+         cameraAnalysisActive = false
+         cameraAnalysis = null
+         analysis.clearAnalyzer()
+@@ -976,9 +1047,10 @@ class MainActivity : ComponentActivity() {
+     private fun thermalLimited(): Boolean = android.os.Build.VERSION.SDK_INT >= 29 &&
+         getSystemService(PowerManager::class.java).currentThermalStatus >= 3
+ 
+-    private fun present(bitmap: Bitmap, result: FrameAnalysis, sourceLabel: String, cameraReceivedMs: Long? = null) {
++    private fun present(bitmap: Bitmap?, result: FrameAnalysis, sourceLabel: String, cameraStamp: CameraFrameStamp? = null) {
+         val (inference, world) = result
+         val assessment = world.objects
++        val cameraReceivedMs = cameraStamp?.receivedMs
+         val constrained = thermalLimited()
+         val lane = when {
+             cameraReceivedMs == null -> world.lane
+@@ -991,7 +1063,8 @@ class MainActivity : ComponentActivity() {
+         val displayLane = if (cameraReceivedMs != null && lane != null) {
+             laneDisplayTracker.update(lane, cameraReceivedMs)
+         } else lane
+-        frameView.show(bitmap, assessment, displayLane, expiresMs)
++        if (cameraStamp == null) frameView.show(bitmap, assessment, displayLane)
++        else frameView.showCameraAnalysis(assessment, displayLane, cameraStamp)
+         worldAllowed = mode == Mode.REPLAY && !constrained
+         worldView.show(if (worldAllowed) world else null)
+         updateWorldVisibility()
+@@ -1033,9 +1106,9 @@ class MainActivity : ComponentActivity() {
+         support.text = shown
+         if (expiresMs != null) {
+             val token = generation
+-            val renderedAt = lastCameraReceivedMs
++            val renderedAt = lastCameraAnalysisMs
+             ui.postDelayed({
+-                if (generation == token && lastCameraReceivedMs == renderedAt) {
++                if (generation == token && lastCameraAnalysisMs == renderedAt) {
+                     if (assessment.visibility == Visibility.NORMAL && state.text.toString() == visibleState) {
+                         state.text = "$sourceLabel · 최신 관측 대기"
+                     }
+@@ -1294,7 +1367,10 @@ class MainActivity : ComponentActivity() {
+         super.onStart()
+         BackupJob.schedule(this)
+         observeUsbPower()
+-        if (mode == Mode.CAMERA) startSensors()
++        if (mode == Mode.CAMERA) {
++            resetCameraClocks()
++            startSensors()
++        }
+     }
+ 
+     override fun onWindowFocusChanged(hasFocus: Boolean) {
+@@ -1317,6 +1393,11 @@ class MainActivity : ComponentActivity() {
+         dashcam.stop()
+         sensors.stop()
+         voice?.stop()
++        if (mode == Mode.CAMERA) {
++            cameraAnalysis?.discardBeforeMs = SystemClock.elapsedRealtime() + 1
++            frameView.show(null, null)
++            laneDisplayTracker.reset()
++        }
+         pause()
+         super.onStop()
+     }
+@@ -1328,6 +1409,7 @@ class MainActivity : ComponentActivity() {
+         ui.removeCallbacksAndMessages(null)
+         worker.execute { detector?.close() }
+         worker.shutdown()
++        cameraInputWorker.shutdown()
+         recoveryWorker.shutdown()
+         super.onDestroy()
+     }

@@ -1,0 +1,386 @@
+{
+  "tiles": {
+    "0": {
+      "counts": {
+        "unmatched_all_ranges": 68,
+        "eligible": 123,
+        "matched": 66,
+        "retained": 55,
+        "lost": 2,
+        "adjacent": 56,
+        "id_change": 5,
+        "still_missing": 55,
+        "added": 11
+      },
+      "reasons": {
+        "different_group": 19,
+        "no_close_candidate": 28,
+        "weak_candidate": 2,
+        "partial_overlap": 7,
+        "strong_candidate": 1
+      },
+      "missed_classes": {
+        "Cyclist": 41,
+        "Pedestrian": 1,
+        "Van": 15
+      },
+      "depth": {
+        "ms_p50": 78.51,
+        "ms_p95": 204.74,
+        "rejected": 8,
+        "center_m": {
+          "n": 58,
+          "mae": 1.425,
+          "bias": -1.324,
+          "p95": 1.913
+        },
+        "paired_m": {
+          "n": 47,
+          "mae": 1.622,
+          "bias": -1.544,
+          "p95": 1.999
+        },
+        "lost": 0,
+        "added": 11,
+        "closing_mps": {
+          "n": 24,
+          "mae": 0.441,
+          "bias": -0.075,
+          "p95": 0.885
+        },
+        "crop_paired_m": {
+          "n": 47,
+          "mae": 1.622,
+          "bias": -1.544,
+          "p95": 1.999
+        },
+        "added_errors": {
+          "n": 11,
+          "mae": 0.587,
+          "bias": -0.384,
+          "p95": 1.288
+        },
+        "added_closing_mps": {
+          "n": 6,
+          "mae": 0.938,
+          "bias": 0.091,
+          "p95": 1.467
+        }
+      },
+      "monocular": {
+        "sequence": 0,
+        "frames": 41,
+        "last_frame": 100,
+        "counts": {
+          "eligible": 108,
+          "no_match": 71,
+          "unstable": 3,
+          "edge": 6,
+          "estimated": 14,
+          "geometry_or_fit": 14
+        },
+        "unscored_outputs": 5,
+        "unique_scored_objects": 2,
+        "ground": {
+          "n": 14,
+          "mae_mps": 1.089,
+          "p95_mps": 5.405,
+          "moving": 10,
+          "wrong_or_zero": 0
+        },
+        "expansion": {
+          "n": 14,
+          "mae_mps": 0.892,
+          "p95_mps": 3.769,
+          "moving": 10,
+          "wrong_or_zero": 0
+        }
+      }
+    },
+    "20": {
+      "counts": {
+        "eligible": 198,
+        "matched": 136,
+        "retained": 121,
+        "added": 15,
+        "still_missing": 61,
+        "adjacent": 127,
+        "id_change": 0,
+        "lost": 1,
+        "unmatched_all_ranges": 3
+      },
+      "reasons": {
+        "partial_overlap": 49,
+        "no_close_candidate": 6,
+        "weak_candidate": 7
+      },
+      "missed_classes": {
+        "Car": 60,
+        "Van": 2
+      },
+      "depth": {
+        "ms_p50": 108.67,
+        "ms_p95": 154.63,
+        "rejected": 6,
+        "center_m": {
+          "n": 130,
+          "mae": 1.347,
+          "bias": -1.292,
+          "p95": 1.653
+        },
+        "paired_m": {
+          "n": 120,
+          "mae": 1.408,
+          "bias": -1.408,
+          "p95": 1.654
+        },
+        "lost": 0,
+        "added": 10,
+        "closing_mps": {
+          "n": 101,
+          "mae": 0.219,
+          "bias": -0.082,
+          "p95": 1.031
+        },
+        "crop_paired_m": {
+          "n": 120,
+          "mae": 1.408,
+          "bias": -1.408,
+          "p95": 1.654
+        },
+        "added_errors": {
+          "n": 10,
+          "mae": 0.621,
+          "bias": 0.094,
+          "p95": 1.176
+        },
+        "added_closing_mps": {
+          "n": 7,
+          "mae": 1.046,
+          "bias": -1.046,
+          "p95": 1.735
+        }
+      },
+      "monocular": {
+        "sequence": 20,
+        "frames": 25,
+        "last_frame": 60,
+        "counts": {
+          "eligible": 155,
+          "no_match": 48,
+          "edge": 10,
+          "estimated": 81,
+          "geometry_or_fit": 16
+        },
+        "unscored_outputs": 0,
+        "unique_scored_objects": 5,
+        "ground": {
+          "n": 81,
+          "mae_mps": 0.527,
+          "p95_mps": 1.73,
+          "moving": 42,
+          "wrong_or_zero": 0
+        },
+        "expansion": {
+          "n": 81,
+          "mae_mps": 0.324,
+          "p95_mps": 0.797,
+          "moving": 42,
+          "wrong_or_zero": 0
+        }
+      }
+    }
+  },
+  "triple": {
+    "0": {
+      "counts": {
+        "unmatched_all_ranges": 69,
+        "eligible": 123,
+        "matched": 61,
+        "retained": 55,
+        "lost": 2,
+        "adjacent": 54,
+        "id_change": 2,
+        "still_missing": 60,
+        "added": 6
+      },
+      "reasons": {
+        "different_group": 25,
+        "weak_candidate": 5,
+        "no_close_candidate": 26,
+        "partial_overlap": 5,
+        "strong_candidate": 1
+      },
+      "missed_classes": {
+        "Cyclist": 41,
+        "Pedestrian": 2,
+        "Van": 19
+      },
+      "depth": {
+        "ms_p50": 78.09,
+        "ms_p95": 154.83,
+        "rejected": 5,
+        "center_m": {
+          "n": 56,
+          "mae": 1.511,
+          "bias": -1.415,
+          "p95": 1.931
+        },
+        "paired_m": {
+          "n": 44,
+          "mae": 1.769,
+          "bias": -1.703,
+          "p95": 2.028
+        },
+        "lost": 0,
+        "added": 12,
+        "closing_mps": {
+          "n": 27,
+          "mae": 0.423,
+          "bias": -0.077,
+          "p95": 0.911
+        },
+        "crop_paired_m": {
+          "n": 44,
+          "mae": 1.769,
+          "bias": -1.703,
+          "p95": 2.028
+        },
+        "added_errors": {
+          "n": 12,
+          "mae": 0.562,
+          "bias": -0.358,
+          "p95": 1.296
+        },
+        "added_closing_mps": {
+          "n": 7,
+          "mae": 0.84,
+          "bias": 0.031,
+          "p95": 1.432
+        }
+      },
+      "monocular": {
+        "sequence": 0,
+        "frames": 41,
+        "last_frame": 100,
+        "counts": {
+          "eligible": 108,
+          "no_match": 67,
+          "edge": 8,
+          "unstable": 5,
+          "estimated": 18,
+          "geometry_or_fit": 10
+        },
+        "unscored_outputs": 3,
+        "unique_scored_objects": 1,
+        "ground": {
+          "n": 18,
+          "mae_mps": 1.123,
+          "p95_mps": 3.581,
+          "moving": 13,
+          "wrong_or_zero": 3
+        },
+        "expansion": {
+          "n": 18,
+          "mae_mps": 0.855,
+          "p95_mps": 1.956,
+          "moving": 13,
+          "wrong_or_zero": 2
+        }
+      }
+    },
+    "20": {
+      "counts": {
+        "eligible": 198,
+        "matched": 149,
+        "retained": 120,
+        "lost": 2,
+        "added": 29,
+        "still_missing": 47,
+        "adjacent": 140,
+        "id_change": 0,
+        "unmatched_all_ranges": 3
+      },
+      "reasons": {
+        "weak_candidate": 4,
+        "partial_overlap": 42,
+        "no_close_candidate": 3
+      },
+      "missed_classes": {
+        "Car": 46,
+        "Van": 3
+      },
+      "depth": {
+        "ms_p50": 98.52,
+        "ms_p95": 123.94,
+        "rejected": 17,
+        "center_m": {
+          "n": 132,
+          "mae": 1.286,
+          "bias": -1.204,
+          "p95": 1.653
+        },
+        "paired_m": {
+          "n": 122,
+          "mae": 1.327,
+          "bias": -1.327,
+          "p95": 1.654
+        },
+        "lost": 0,
+        "added": 10,
+        "closing_mps": {
+          "n": 103,
+          "mae": 0.221,
+          "bias": -0.08,
+          "p95": 0.982
+        },
+        "crop_paired_m": {
+          "n": 122,
+          "mae": 1.327,
+          "bias": -1.327,
+          "p95": 1.654
+        },
+        "added_errors": {
+          "n": 10,
+          "mae": 0.786,
+          "bias": 0.293,
+          "p95": 1.382
+        },
+        "added_closing_mps": {
+          "n": 7,
+          "mae": 1.049,
+          "bias": -1.049,
+          "p95": 1.764
+        }
+      },
+      "monocular": {
+        "sequence": 20,
+        "frames": 25,
+        "last_frame": 60,
+        "counts": {
+          "eligible": 155,
+          "no_match": 38,
+          "edge": 10,
+          "estimated": 96,
+          "geometry_or_fit": 11
+        },
+        "unscored_outputs": 0,
+        "unique_scored_objects": 7,
+        "ground": {
+          "n": 96,
+          "mae_mps": 0.595,
+          "p95_mps": 1.72,
+          "moving": 54,
+          "wrong_or_zero": 0
+        },
+        "expansion": {
+          "n": 96,
+          "mae_mps": 0.331,
+          "p95_mps": 1.02,
+          "moving": 54,
+          "wrong_or_zero": 0
+        }
+      }
+    }
+  }
+}

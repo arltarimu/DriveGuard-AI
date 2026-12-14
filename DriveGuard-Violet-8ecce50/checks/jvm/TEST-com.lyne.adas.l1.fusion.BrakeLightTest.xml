@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.fusion.BrakeLightTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:53" hostname="a4f5539b9e16" time="0.319">
+  <properties/>
+  <testcase name="brakeLightsGiveEarlierCaution" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.111"/>
+  <testcase name="releaseAfterLampsGoOff" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.036"/>
+  <testcase name="stillBrakingAfterLongStop" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.04"/>
+  <testcase name="brakeLightsAloneDoNotWarn" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.022"/>
+  <testcase name="rednessMeasure" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.001"/>
+  <testcase name="steadyTailLampsNeverBrake" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.039"/>
+  <testcase name="noiseOnlyRedCarDoesNotTrigger" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.011"/>
+  <testcase name="releasesWhenLeadIsLost" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.007"/>
+  <testcase name="singleFrameFlickerIgnored" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.023"/>
+  <testcase name="alreadyBrakingWhenAcquiredIsNotFlaggedButReleaseThenOnsetIs" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.012"/>
+  <testcase name="onsetIsDetectedWithinAFewFrames" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.009"/>
+  <testcase name="resetForgetsState" classname="com.lyne.adas.l1.fusion.BrakeLightTest" time="0.005"/>
+  <system-out><![CDATA[brake lights: caution earlier by (s of real TTC) [0.43417883, 0.34623456, 0.0, 0.36431634, 1.2365385, 0.0, 0.2241162, 0.0]
+brake lights: critical TTC diff [0.0, 0.1688627, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

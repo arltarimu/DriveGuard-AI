@@ -1,0 +1,7 @@
+clip,pts_ms,reference_id,class,left_px,top_px,right_px,bottom_px
+curves,1000,black_car,CAR,305,152,360,189
+curves,4000,black_car,CAR,305,152,355,186
+curves,7000,black_car,CAR,304,151,349,182
+curves,10000,black_car,CAR,295,153,339,182
+curves,1000,white_car,CAR,359,152,419,184
+curves,4000,white_car,CAR,389,151,470,185

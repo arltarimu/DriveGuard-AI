@@ -1,0 +1,358 @@
+{
+  "0": {
+    "frames": 41,
+    "single": {
+      "counts": {
+        "matched": 61,
+        "adjacent": 54,
+        "returned": 4,
+        "returned_changed": 3,
+        "adjacent_changed": 2,
+        "reassigned": 1
+      },
+      "changes": [
+        {
+          "frame": 38,
+          "prior_frame": 15,
+          "object": 3,
+          "old": 9,
+          "new": 11,
+          "missed_samples": 8
+        },
+        {
+          "frame": 53,
+          "prior_frame": 43,
+          "object": 3,
+          "old": 11,
+          "new": 19,
+          "missed_samples": 3
+        },
+        {
+          "frame": 78,
+          "prior_frame": 75,
+          "object": 3,
+          "old": 19,
+          "new": 1,
+          "missed_samples": 0
+        },
+        {
+          "frame": 78,
+          "prior_frame": 75,
+          "object": 0,
+          "old": 1,
+          "new": 26,
+          "missed_samples": 0
+        },
+        {
+          "frame": 90,
+          "prior_frame": 78,
+          "object": 0,
+          "old": 26,
+          "new": 29,
+          "missed_samples": 4
+        }
+      ]
+    },
+    "verified": {
+      "counts": {
+        "matched": 83,
+        "adjacent": 71,
+        "returned": 8,
+        "returned_changed": 6,
+        "adjacent_changed": 3,
+        "reassigned": 1
+      },
+      "changes": [
+        {
+          "frame": 38,
+          "prior_frame": 15,
+          "object": 3,
+          "old": 9,
+          "new": 11,
+          "missed_samples": 8
+        },
+        {
+          "frame": 53,
+          "prior_frame": 43,
+          "object": 3,
+          "old": 11,
+          "new": 21,
+          "missed_samples": 3
+        },
+        {
+          "frame": 58,
+          "prior_frame": 40,
+          "object": 1,
+          "old": 2,
+          "new": 24,
+          "missed_samples": 6
+        },
+        {
+          "frame": 63,
+          "prior_frame": 60,
+          "object": 1,
+          "old": 24,
+          "new": 26,
+          "missed_samples": 0
+        },
+        {
+          "frame": 73,
+          "prior_frame": 63,
+          "object": 1,
+          "old": 26,
+          "new": 31,
+          "missed_samples": 3
+        },
+        {
+          "frame": 78,
+          "prior_frame": 75,
+          "object": 3,
+          "old": 21,
+          "new": 1,
+          "missed_samples": 0
+        },
+        {
+          "frame": 78,
+          "prior_frame": 75,
+          "object": 0,
+          "old": 1,
+          "new": 33,
+          "missed_samples": 0
+        },
+        {
+          "frame": 90,
+          "prior_frame": 78,
+          "object": 0,
+          "old": 33,
+          "new": 36,
+          "missed_samples": 4
+        },
+        {
+          "frame": 93,
+          "prior_frame": 73,
+          "object": 1,
+          "old": 31,
+          "new": 41,
+          "missed_samples": 7
+        }
+      ]
+    }
+  },
+  "16": {
+    "frames": 11,
+    "single": {
+      "counts": {
+        "matched": 81,
+        "adjacent": 62,
+        "reassigned": 5,
+        "returned": 9,
+        "returned_changed": 3,
+        "adjacent_changed": 1
+      },
+      "changes": [
+        {
+          "frame": 8,
+          "prior_frame": 0,
+          "object": 22,
+          "old": 5,
+          "new": 12,
+          "missed_samples": 2
+        },
+        {
+          "frame": 18,
+          "prior_frame": 8,
+          "object": 5,
+          "old": 9,
+          "new": 1,
+          "missed_samples": 3
+        },
+        {
+          "frame": 23,
+          "prior_frame": 20,
+          "object": 6,
+          "old": 1,
+          "new": 15,
+          "missed_samples": 0
+        },
+        {
+          "frame": 25,
+          "prior_frame": 20,
+          "object": 26,
+          "old": 5,
+          "new": 14,
+          "missed_samples": 1
+        }
+      ]
+    },
+    "verified": {
+      "counts": {
+        "matched": 85,
+        "adjacent": 64,
+        "reassigned": 5,
+        "returned": 10,
+        "returned_changed": 4,
+        "adjacent_changed": 2
+      },
+      "changes": [
+        {
+          "frame": 5,
+          "prior_frame": 0,
+          "object": 4,
+          "old": 8,
+          "new": 11,
+          "missed_samples": 1
+        },
+        {
+          "frame": 8,
+          "prior_frame": 5,
+          "object": 4,
+          "old": 11,
+          "new": 12,
+          "missed_samples": 0
+        },
+        {
+          "frame": 8,
+          "prior_frame": 0,
+          "object": 22,
+          "old": 5,
+          "new": 13,
+          "missed_samples": 2
+        },
+        {
+          "frame": 18,
+          "prior_frame": 8,
+          "object": 5,
+          "old": 9,
+          "new": 1,
+          "missed_samples": 3
+        },
+        {
+          "frame": 23,
+          "prior_frame": 20,
+          "object": 6,
+          "old": 1,
+          "new": 16,
+          "missed_samples": 0
+        },
+        {
+          "frame": 25,
+          "prior_frame": 20,
+          "object": 26,
+          "old": 5,
+          "new": 15,
+          "missed_samples": 1
+        }
+      ]
+    }
+  },
+  "17": {
+    "frames": 11,
+    "single": {
+      "counts": {
+        "matched": 43,
+        "adjacent": 31,
+        "adjacent_changed": 2,
+        "reassigned": 2,
+        "returned": 3,
+        "returned_changed": 2
+      },
+      "changes": [
+        {
+          "frame": 10,
+          "prior_frame": 8,
+          "object": 1,
+          "old": 1,
+          "new": 3,
+          "missed_samples": 0
+        },
+        {
+          "frame": 18,
+          "prior_frame": 8,
+          "object": 0,
+          "old": 3,
+          "new": 9,
+          "missed_samples": 3
+        },
+        {
+          "frame": 23,
+          "prior_frame": 20,
+          "object": 3,
+          "old": 10,
+          "new": 12,
+          "missed_samples": 0
+        },
+        {
+          "frame": 23,
+          "prior_frame": 18,
+          "object": 4,
+          "old": 8,
+          "new": 13,
+          "missed_samples": 1
+        }
+      ]
+    },
+    "verified": {
+      "counts": {
+        "matched": 43,
+        "adjacent": 31,
+        "adjacent_changed": 2,
+        "reassigned": 2,
+        "returned": 3,
+        "returned_changed": 2
+      },
+      "changes": [
+        {
+          "frame": 10,
+          "prior_frame": 8,
+          "object": 1,
+          "old": 1,
+          "new": 3,
+          "missed_samples": 0
+        },
+        {
+          "frame": 18,
+          "prior_frame": 8,
+          "object": 0,
+          "old": 3,
+          "new": 9,
+          "missed_samples": 3
+        },
+        {
+          "frame": 23,
+          "prior_frame": 20,
+          "object": 3,
+          "old": 10,
+          "new": 12,
+          "missed_samples": 0
+        },
+        {
+          "frame": 23,
+          "prior_frame": 18,
+          "object": 4,
+          "old": 8,
+          "new": 13,
+          "missed_samples": 1
+        }
+      ]
+    }
+  },
+  "20": {
+    "frames": 25,
+    "single": {
+      "counts": {
+        "matched": 216,
+        "adjacent": 200,
+        "returned": 4
+      },
+      "changes": []
+    },
+    "verified": {
+      "counts": {
+        "matched": 216,
+        "adjacent": 200,
+        "returned": 4
+      },
+      "changes": []
+    }
+  }
+}

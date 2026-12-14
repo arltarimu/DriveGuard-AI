@@ -1,0 +1,4 @@
+ai-edge-litert==1.4.0
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+Pillow==13.0.0

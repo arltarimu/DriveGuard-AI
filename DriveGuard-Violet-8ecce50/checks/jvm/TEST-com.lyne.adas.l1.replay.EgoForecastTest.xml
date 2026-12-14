@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.replay.EgoForecastTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:56" hostname="a4f5539b9e16" time="0.046">
+  <properties/>
+  <testcase name="recoverMountPitchAndRoundTrip" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.017"/>
+  <testcase name="rejectInconsistentOrUnusableMarkers" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.004"/>
+  <testcase name="projectedExperimentRequiresFreshHistoryAndLeavesDefaultIntact" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.002"/>
+  <testcase name="straightAndTurnSigns" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.001"/>
+  <testcase name="speedTrendIsCausalAndRejectsGapsAndSpikes" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.0"/>
+  <testcase name="accelerationIntegratesWithTurnAndBraking" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.011"/>
+  <testcase name="timeAlignmentNeverLooksAhead" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.0"/>
+  <testcase name="changingYawIntegratesSymmetricallyAndKeepsFallback" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.0"/>
+  <testcase name="malformedLogRejected" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.0"/>
+  <testcase name="rejectUnknownStoppedAndImpossible" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.0"/>
+  <testcase name="changingTurnUsesPastSamplesOnlyAndRejectsDiscontinuities" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.001"/>
+  <testcase name="projectionReportsOnlyCorrectionsUsedInTheDisplayedPath" classname="com.lyne.adas.l1.replay.EgoForecastTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

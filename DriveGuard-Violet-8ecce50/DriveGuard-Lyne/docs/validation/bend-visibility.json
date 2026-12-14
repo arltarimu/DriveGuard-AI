@@ -1,0 +1,11 @@
+{
+  "requested_frames": 365,
+  "reasons": {
+    "NO_LIMIT": 350,
+    "DARK": 3,
+    "BOOSTED_EDGES_ONLY": 8,
+    "REFLECTION": 4
+  },
+  "checked_reflections": 4,
+  "checked_controls": 3
+}

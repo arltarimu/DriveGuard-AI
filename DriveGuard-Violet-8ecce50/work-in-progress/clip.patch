@@ -1,0 +1,26 @@
+diff --git a/tools/encounter-validation/clip.py b/tools/encounter-validation/clip.py
+index 688e549..f12f397 100644
+--- a/tools/encounter-validation/clip.py
++++ b/tools/encounter-validation/clip.py
+@@ -45,11 +45,13 @@ class Remote(io.RawIOBase):
+         return self.block[i:stop-self.start]
+ 
+ 
+-def clip(seq,count,destination):
++def clip(seq,count,destination,start=0):
++    if start<0 or count<=0:
++        raise ValueError("Invalid frame window")
+     writer = None
+     with zipfile.ZipFile(Remote()) as archive:
+         try:
+-            for i in range(count):
++            for i in range(start,start+count):
+                 buf = archive.read(f'training/image_02/{seq:04}/{i:06}.png')
+                 image = cv2.imdecode(np.frombuffer(buf,np.uint8),cv2.IMREAD_COLOR)
+                 h,w = image.shape[:2]
+@@ -68,4 +70,4 @@ def clip(seq,count,destination):
+ 
+ 
+ if __name__=='__main__':
+-    clip(int(sys.argv[1]),int(sys.argv[2]),sys.argv[3])
++    clip(int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],int(sys.argv[4]) if len(sys.argv)>4 else 0)

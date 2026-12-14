@@ -1,0 +1,788 @@
+{
+  "far": {
+    "0": {
+      "frames": 41,
+      "counts": {
+        "unmatched": {
+          "before": 43,
+          "after": 85
+        },
+        "Cyclist": {
+          "eligible": 41,
+          "added": 0,
+          "lost": 0
+        },
+        "near_clear": {
+          "eligible": 44,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        },
+        "total": {
+          "eligible": 44,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        },
+        "Pedestrian": {
+          "eligible": 3,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        }
+      },
+      "extra_ms_p50": 73.62,
+      "extra_ms_p95": 85.4
+    },
+    "15": {
+      "frames": 7,
+      "counts": {
+        "Pedestrian": {
+          "eligible": 9,
+          "added": 0,
+          "lost": 0
+        },
+        "near_occluded": {
+          "eligible": 3,
+          "added": 0,
+          "lost": 0
+        },
+        "total": {
+          "eligible": 10,
+          "added": 0,
+          "lost": 0
+        },
+        "far_occluded": {
+          "eligible": 5,
+          "added": 0,
+          "lost": 0
+        },
+        "far_clear": {
+          "eligible": 2,
+          "added": 0,
+          "lost": 0
+        },
+        "Cyclist": {
+          "eligible": 1,
+          "added": 0,
+          "lost": 0
+        }
+      },
+      "extra_ms_p50": 76.97,
+      "extra_ms_p95": 119.33
+    },
+    "16": {
+      "frames": 11,
+      "counts": {
+        "unmatched": {
+          "before": 7,
+          "after": 9
+        },
+        "Cyclist": {
+          "eligible": 5,
+          "added": 0,
+          "lost": 0
+        },
+        "near_clear": {
+          "eligible": 76,
+          "added": 0,
+          "lost": 0,
+          "before": 65,
+          "before_confirmed": 50,
+          "after": 65,
+          "after_confirmed": 50
+        },
+        "total": {
+          "eligible": 105,
+          "added": 1,
+          "lost": 0,
+          "before": 74,
+          "before_confirmed": 56,
+          "after": 75,
+          "after_confirmed": 56
+        },
+        "Pedestrian": {
+          "eligible": 100,
+          "added": 1,
+          "lost": 0,
+          "before": 74,
+          "before_confirmed": 56,
+          "after": 75,
+          "after_confirmed": 56
+        },
+        "near_occluded": {
+          "eligible": 29,
+          "added": 1,
+          "lost": 0,
+          "before": 9,
+          "before_confirmed": 6,
+          "after": 10,
+          "after_confirmed": 6
+        }
+      },
+      "extra_ms_p50": 54.28,
+      "extra_ms_p95": 64.49
+    },
+    "17": {
+      "frames": 11,
+      "counts": {
+        "unmatched": {
+          "after": 19,
+          "before": 2
+        },
+        "Pedestrian": {
+          "eligible": 84,
+          "added": 2,
+          "lost": 0,
+          "before": 43,
+          "before_confirmed": 23,
+          "after": 45,
+          "after_confirmed": 24
+        },
+        "near_occluded": {
+          "eligible": 38,
+          "added": 2,
+          "lost": 0,
+          "after": 6,
+          "after_confirmed": 1,
+          "before": 4,
+          "before_confirmed": 1
+        },
+        "total": {
+          "eligible": 95,
+          "added": 2,
+          "lost": 0,
+          "before": 43,
+          "before_confirmed": 23,
+          "after": 45,
+          "after_confirmed": 24
+        },
+        "near_clear": {
+          "eligible": 57,
+          "before": 39,
+          "before_confirmed": 22,
+          "after": 39,
+          "after_confirmed": 23,
+          "added": 0,
+          "lost": 0
+        },
+        "Cyclist": {
+          "eligible": 11,
+          "added": 0,
+          "lost": 0
+        }
+      },
+      "extra_ms_p50": 53.91,
+      "extra_ms_p95": 59.39
+    },
+    "20": {
+      "frames": 25,
+      "counts": {},
+      "extra_ms_p50": 70.12,
+      "extra_ms_p95": 81.72
+    }
+  },
+  "narrow": {
+    "0": {
+      "frames": 41,
+      "counts": {
+        "unmatched": {
+          "before": 43,
+          "after": 83
+        },
+        "Cyclist": {
+          "eligible": 41,
+          "added": 0,
+          "lost": 0
+        },
+        "near_clear": {
+          "eligible": 44,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        },
+        "total": {
+          "eligible": 44,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        },
+        "Pedestrian": {
+          "eligible": 3,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        }
+      },
+      "extra_ms_p50": 215.77,
+      "extra_ms_p95": 230.44
+    },
+    "15": {
+      "frames": 7,
+      "counts": {
+        "Pedestrian": {
+          "eligible": 9,
+          "added": 0,
+          "lost": 0
+        },
+        "near_occluded": {
+          "eligible": 3,
+          "added": 0,
+          "lost": 0
+        },
+        "total": {
+          "eligible": 10,
+          "added": 0,
+          "lost": 0
+        },
+        "far_occluded": {
+          "eligible": 5,
+          "added": 0,
+          "lost": 0
+        },
+        "far_clear": {
+          "eligible": 2,
+          "added": 0,
+          "lost": 0
+        },
+        "Cyclist": {
+          "eligible": 1,
+          "added": 0,
+          "lost": 0
+        }
+      },
+      "extra_ms_p50": 218.85,
+      "extra_ms_p95": 242.73
+    },
+    "16": {
+      "frames": 11,
+      "counts": {
+        "unmatched": {
+          "before": 7,
+          "after": 9
+        },
+        "Cyclist": {
+          "eligible": 5,
+          "added": 0,
+          "lost": 0
+        },
+        "near_clear": {
+          "eligible": 76,
+          "added": 0,
+          "lost": 0,
+          "before": 65,
+          "before_confirmed": 50,
+          "after": 65,
+          "after_confirmed": 50
+        },
+        "total": {
+          "eligible": 105,
+          "added": 0,
+          "lost": 0,
+          "before": 74,
+          "before_confirmed": 56,
+          "after": 74,
+          "after_confirmed": 56
+        },
+        "Pedestrian": {
+          "eligible": 100,
+          "added": 0,
+          "lost": 0,
+          "before": 74,
+          "before_confirmed": 56,
+          "after": 74,
+          "after_confirmed": 56
+        },
+        "near_occluded": {
+          "eligible": 29,
+          "added": 0,
+          "lost": 0,
+          "before": 9,
+          "before_confirmed": 6,
+          "after": 9,
+          "after_confirmed": 6
+        }
+      },
+      "extra_ms_p50": 237.31,
+      "extra_ms_p95": 259.1
+    },
+    "17": {
+      "frames": 11,
+      "counts": {
+        "Pedestrian": {
+          "eligible": 84,
+          "added": 7,
+          "lost": 0,
+          "before": 43,
+          "before_confirmed": 23,
+          "after": 50,
+          "after_confirmed": 31
+        },
+        "near_occluded": {
+          "eligible": 38,
+          "added": 4,
+          "lost": 0,
+          "after": 8,
+          "after_confirmed": 3,
+          "before": 4,
+          "before_confirmed": 1
+        },
+        "total": {
+          "eligible": 95,
+          "added": 7,
+          "lost": 0,
+          "before": 43,
+          "before_confirmed": 23,
+          "after": 50,
+          "after_confirmed": 31
+        },
+        "near_clear": {
+          "eligible": 57,
+          "before": 39,
+          "before_confirmed": 22,
+          "after": 42,
+          "after_confirmed": 28,
+          "added": 3,
+          "lost": 0
+        },
+        "Cyclist": {
+          "eligible": 11,
+          "added": 0,
+          "lost": 0
+        },
+        "unmatched": {
+          "after": 9,
+          "before": 2
+        }
+      },
+      "extra_ms_p50": 162.77,
+      "extra_ms_p95": 227.0
+    },
+    "20": {
+      "frames": 25,
+      "counts": {},
+      "extra_ms_p50": 218.48,
+      "extra_ms_p95": 385.03
+    }
+  },
+  "center": {
+    "0": {
+      "frames": 41,
+      "counts": {
+        "unmatched": {
+          "before": 43,
+          "after": 74
+        },
+        "Cyclist": {
+          "eligible": 41,
+          "added": 0,
+          "lost": 0
+        },
+        "near_clear": {
+          "eligible": 44,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        },
+        "total": {
+          "eligible": 44,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        },
+        "Pedestrian": {
+          "eligible": 3,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        }
+      },
+      "extra_ms_p50": 74.1,
+      "extra_ms_p95": 78.16
+    },
+    "15": {
+      "frames": 7,
+      "counts": {
+        "Pedestrian": {
+          "eligible": 9,
+          "added": 1,
+          "lost": 0,
+          "after": 1,
+          "after_confirmed": 1
+        },
+        "near_occluded": {
+          "eligible": 3,
+          "added": 0,
+          "lost": 0
+        },
+        "total": {
+          "eligible": 10,
+          "added": 1,
+          "lost": 0,
+          "after": 1,
+          "after_confirmed": 1
+        },
+        "far_occluded": {
+          "eligible": 5,
+          "added": 1,
+          "lost": 0,
+          "after": 1,
+          "after_confirmed": 1
+        },
+        "unmatched": {
+          "after": 2
+        },
+        "far_clear": {
+          "eligible": 2,
+          "added": 0,
+          "lost": 0
+        },
+        "Cyclist": {
+          "eligible": 1,
+          "added": 0,
+          "lost": 0
+        }
+      },
+      "extra_ms_p50": 74.41,
+      "extra_ms_p95": 100.45
+    },
+    "16": {
+      "frames": 11,
+      "counts": {
+        "unmatched": {
+          "before": 7,
+          "after": 7
+        },
+        "Cyclist": {
+          "eligible": 5,
+          "added": 0,
+          "lost": 0
+        },
+        "near_clear": {
+          "eligible": 76,
+          "added": 0,
+          "lost": 0,
+          "before": 65,
+          "before_confirmed": 50,
+          "after": 65,
+          "after_confirmed": 50
+        },
+        "total": {
+          "eligible": 105,
+          "added": 0,
+          "lost": 0,
+          "before": 74,
+          "before_confirmed": 56,
+          "after": 74,
+          "after_confirmed": 56
+        },
+        "Pedestrian": {
+          "eligible": 100,
+          "added": 0,
+          "lost": 0,
+          "before": 74,
+          "before_confirmed": 56,
+          "after": 74,
+          "after_confirmed": 56
+        },
+        "near_occluded": {
+          "eligible": 29,
+          "added": 0,
+          "lost": 0,
+          "before": 9,
+          "before_confirmed": 6,
+          "after": 9,
+          "after_confirmed": 6
+        }
+      },
+      "extra_ms_p50": 81.55,
+      "extra_ms_p95": 89.32
+    },
+    "17": {
+      "frames": 11,
+      "counts": {
+        "Pedestrian": {
+          "eligible": 84,
+          "added": 10,
+          "lost": 0,
+          "before": 43,
+          "before_confirmed": 23,
+          "after": 53,
+          "after_confirmed": 36
+        },
+        "near_occluded": {
+          "eligible": 38,
+          "added": 6,
+          "lost": 0,
+          "after": 10,
+          "after_confirmed": 4,
+          "before": 4,
+          "before_confirmed": 1
+        },
+        "total": {
+          "eligible": 95,
+          "added": 10,
+          "lost": 0,
+          "before": 43,
+          "before_confirmed": 23,
+          "after": 53,
+          "after_confirmed": 36
+        },
+        "near_clear": {
+          "eligible": 57,
+          "before": 39,
+          "before_confirmed": 22,
+          "after": 43,
+          "after_confirmed": 32,
+          "added": 4,
+          "lost": 0
+        },
+        "Cyclist": {
+          "eligible": 11,
+          "added": 0,
+          "lost": 0
+        },
+        "unmatched": {
+          "after": 22,
+          "before": 2
+        }
+      },
+      "extra_ms_p50": 55.89,
+      "extra_ms_p95": 84.83
+    },
+    "20": {
+      "frames": 25,
+      "counts": {},
+      "extra_ms_p50": 74.49,
+      "extra_ms_p95": 147.94
+    }
+  },
+  "tiny": {
+    "0": {
+      "frames": 41,
+      "counts": {
+        "unmatched": {
+          "before": 43,
+          "after": 44
+        },
+        "Cyclist": {
+          "eligible": 41,
+          "added": 0,
+          "lost": 0
+        },
+        "near_clear": {
+          "eligible": 44,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        },
+        "total": {
+          "eligible": 44,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        },
+        "Pedestrian": {
+          "eligible": 3,
+          "added": 0,
+          "lost": 0,
+          "before": 1,
+          "before_confirmed": 0,
+          "after": 1,
+          "after_confirmed": 0
+        }
+      },
+      "extra_ms_p50": 74.1,
+      "extra_ms_p95": 78.16
+    },
+    "15": {
+      "frames": 7,
+      "counts": {
+        "Pedestrian": {
+          "eligible": 9,
+          "added": 1,
+          "lost": 0,
+          "after": 1,
+          "after_confirmed": 1
+        },
+        "near_occluded": {
+          "eligible": 3,
+          "added": 0,
+          "lost": 0
+        },
+        "total": {
+          "eligible": 10,
+          "added": 1,
+          "lost": 0,
+          "after": 1,
+          "after_confirmed": 1
+        },
+        "far_occluded": {
+          "eligible": 5,
+          "added": 1,
+          "lost": 0,
+          "after": 1,
+          "after_confirmed": 1
+        },
+        "unmatched": {
+          "after": 2
+        },
+        "far_clear": {
+          "eligible": 2,
+          "added": 0,
+          "lost": 0
+        },
+        "Cyclist": {
+          "eligible": 1,
+          "added": 0,
+          "lost": 0
+        }
+      },
+      "extra_ms_p50": 74.41,
+      "extra_ms_p95": 100.45
+    },
+    "16": {
+      "frames": 11,
+      "counts": {
+        "unmatched": {
+          "before": 7,
+          "after": 7
+        },
+        "Cyclist": {
+          "eligible": 5,
+          "added": 0,
+          "lost": 0
+        },
+        "near_clear": {
+          "eligible": 76,
+          "added": 0,
+          "lost": 0,
+          "before": 65,
+          "before_confirmed": 50,
+          "after": 65,
+          "after_confirmed": 50
+        },
+        "total": {
+          "eligible": 105,
+          "added": 0,
+          "lost": 0,
+          "before": 74,
+          "before_confirmed": 56,
+          "after": 74,
+          "after_confirmed": 56
+        },
+        "Pedestrian": {
+          "eligible": 100,
+          "added": 0,
+          "lost": 0,
+          "before": 74,
+          "before_confirmed": 56,
+          "after": 74,
+          "after_confirmed": 56
+        },
+        "near_occluded": {
+          "eligible": 29,
+          "added": 0,
+          "lost": 0,
+          "before": 9,
+          "before_confirmed": 6,
+          "after": 9,
+          "after_confirmed": 6
+        }
+      },
+      "extra_ms_p50": 81.55,
+      "extra_ms_p95": 89.32
+    },
+    "17": {
+      "frames": 11,
+      "counts": {
+        "Pedestrian": {
+          "eligible": 84,
+          "added": 1,
+          "lost": 0,
+          "before": 43,
+          "before_confirmed": 23,
+          "after": 44,
+          "after_confirmed": 25
+        },
+        "near_occluded": {
+          "eligible": 38,
+          "added": 0,
+          "lost": 0,
+          "before": 4,
+          "before_confirmed": 1,
+          "after": 4,
+          "after_confirmed": 1
+        },
+        "total": {
+          "eligible": 95,
+          "added": 1,
+          "lost": 0,
+          "before": 43,
+          "before_confirmed": 23,
+          "after": 44,
+          "after_confirmed": 25
+        },
+        "near_clear": {
+          "eligible": 57,
+          "before": 39,
+          "before_confirmed": 22,
+          "after": 40,
+          "after_confirmed": 24,
+          "added": 1,
+          "lost": 0
+        },
+        "Cyclist": {
+          "eligible": 11,
+          "added": 0,
+          "lost": 0
+        },
+        "unmatched": {
+          "after": 8,
+          "before": 2
+        }
+      },
+      "extra_ms_p50": 55.89,
+      "extra_ms_p95": 84.83
+    },
+    "20": {
+      "frames": 25,
+      "counts": {},
+      "extra_ms_p50": 74.49,
+      "extra_ms_p95": 147.94
+    }
+  }
+}

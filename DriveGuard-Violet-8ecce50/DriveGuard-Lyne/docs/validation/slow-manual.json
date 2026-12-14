@@ -1,0 +1,34 @@
+{
+  "nano": {
+    "CAR": {
+      "marked": 6,
+      "linked": 6,
+      "predicted": 1,
+      "within10": 1,
+      "improved": 1
+    },
+    "PEDESTRIAN": {
+      "marked": 17,
+      "linked": 12,
+      "predicted": 7,
+      "within10": 6,
+      "improved": 6
+    }
+  },
+  "full": {
+    "CAR": {
+      "marked": 6,
+      "linked": 5,
+      "predicted": 2,
+      "within10": 2,
+      "improved": 1
+    },
+    "PEDESTRIAN": {
+      "marked": 17,
+      "linked": 14,
+      "predicted": 10,
+      "within10": 10,
+      "improved": 9
+    }
+  }
+}

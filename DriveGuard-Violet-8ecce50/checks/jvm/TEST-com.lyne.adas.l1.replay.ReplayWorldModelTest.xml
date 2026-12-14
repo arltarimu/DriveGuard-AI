@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.replay.ReplayWorldModelTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:57" hostname="a4f5539b9e16" time="0.01">
+  <properties/>
+  <testcase name="mergedWalkersDiscardHistoryButSingleWalkerKeepsIt" classname="com.lyne.adas.l1.replay.ReplayWorldModelTest" time="0.005"/>
+  <testcase name="missingFrameHidesItsBoxAndBreaksTheTrail" classname="com.lyne.adas.l1.replay.ReplayWorldModelTest" time="0.001"/>
+  <testcase name="approachingCarAndLateralMotion" classname="com.lyne.adas.l1.replay.ReplayWorldModelTest" time="0.001"/>
+  <testcase name="jumpsAndReverseSeekStartNewTrackHistory" classname="com.lyne.adas.l1.replay.ReplayWorldModelTest" time="0.001"/>
+  <testcase name="onlyDistinctObservationsConfirmAnIdAndExtendItsTrail" classname="com.lyne.adas.l1.replay.ReplayWorldModelTest" time="0.0"/>
+  <testcase name="invalidationDropsPreviousFrameEvenAtSameTimestamp" classname="com.lyne.adas.l1.replay.ReplayWorldModelTest" time="0.0"/>
+  <testcase name="weakObservationsDoNotCreateNewTracks" classname="com.lyne.adas.l1.replay.ReplayWorldModelTest" time="0.0"/>
+  <testcase name="slowMotionMustExceedTwoReferencePixelsInHalfASecond" classname="com.lyne.adas.l1.replay.ReplayWorldModelTest" time="0.0"/>
+  <testcase name="ordinaryPedestrianGapDoesNotImplyMergedIdentity" classname="com.lyne.adas.l1.replay.ReplayWorldModelTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

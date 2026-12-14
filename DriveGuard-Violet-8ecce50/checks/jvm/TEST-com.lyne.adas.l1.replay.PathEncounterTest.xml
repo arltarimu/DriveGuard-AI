@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.replay.PathEncounterTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:56" hostname="a4f5539b9e16" time="0.012">
+  <properties/>
+  <testcase name="rejectsMissingSensorDiscontinuityAndInconsistentTrack" classname="com.lyne.adas.l1.replay.PathEncounterTest" time="0.002"/>
+  <testcase name="samePlaceAtDifferentTimesIsNotAnEncounter" classname="com.lyne.adas.l1.replay.PathEncounterTest" time="0.001"/>
+  <testcase name="cameraGroundProjectionAndStaleness" classname="com.lyne.adas.l1.replay.PathEncounterTest" time="0.001"/>
+  <testcase name="stationaryObjectDuringLeftTurnStaysAtFixedWorldPosition" classname="com.lyne.adas.l1.replay.PathEncounterTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

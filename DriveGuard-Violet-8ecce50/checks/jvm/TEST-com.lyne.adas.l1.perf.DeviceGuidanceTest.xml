@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.perf.DeviceGuidanceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:56" hostname="a4f5539b9e16" time="0.009">
+  <properties/>
+  <testcase name="unknownBatteryShowsNothing" classname="com.lyne.adas.l1.perf.DeviceGuidanceTest" time="0.001"/>
+  <testcase name="thirtyPercentIsFine" classname="com.lyne.adas.l1.perf.DeviceGuidanceTest" time="0.005"/>
+  <testcase name="thermalLabelsMap" classname="com.lyne.adas.l1.perf.DeviceGuidanceTest" time="0.0"/>
+  <testcase name="moderateHeatIsQuietSevereWarns" classname="com.lyne.adas.l1.perf.DeviceGuidanceTest" time="0.001"/>
+  <testcase name="lowBatteryWhileChargingIsFine" classname="com.lyne.adas.l1.perf.DeviceGuidanceTest" time="0.001"/>
+  <testcase name="bothHintsHeatFirst" classname="com.lyne.adas.l1.perf.DeviceGuidanceTest" time="0.0"/>
+  <testcase name="locationOffIsShown" classname="com.lyne.adas.l1.perf.DeviceGuidanceTest" time="0.0"/>
+  <testcase name="lowBatteryNotChargingAsksForCharger" classname="com.lyne.adas.l1.perf.DeviceGuidanceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lyne.adas.l1.alerts.MutePolicyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-14T05:32:53" hostname="a4f5539b9e16" time="0.04">
+  <properties/>
+  <testcase name="mutedCriticalSilentWhenParked" classname="com.lyne.adas.l1.alerts.MutePolicyTest" time="0.002"/>
+  <testcase name="muteSilencesInfoAndCautionAtAnySpeed" classname="com.lyne.adas.l1.alerts.MutePolicyTest" time="0.024"/>
+  <testcase name="mutedCriticalSoundsWhenSpeedUnknown" classname="com.lyne.adas.l1.alerts.MutePolicyTest" time="0.0"/>
+  <testcase name="mutedCriticalStillSoundsWhileMoving" classname="com.lyne.adas.l1.alerts.MutePolicyTest" time="0.0"/>
+  <testcase name="unmutedEverythingSounds" classname="com.lyne.adas.l1.alerts.MutePolicyTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
