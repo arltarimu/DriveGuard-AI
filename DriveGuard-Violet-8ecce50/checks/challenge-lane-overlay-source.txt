@@ -1,0 +1,9 @@
+Source: Udacity/CarND-Advanced-Lane-Lines challenge_video.mp4
+URL: https://github.com/udacity/CarND-Advanced-Lane-Lines/blob/bdc7b238ef9f945fda6a7afc0017d0258a9fc71f/challenge_video.mp4
+Local source: challenge-public.mp4
+Source SHA-256: 81062EE3B472732828098C7798A6A459FF239E7ADD8E94DE69042C806DD3369F
+Overlay: checks/make_lane_overlay.py
+Output: checks/challenge-lane-overlay.mp4
+
+Label: PC lane preview using public HSV/brightness segmentation and Hough lane candidates.
+This is a demonstration overlay, not a live LG V50 run, not measured ego trajectory, and not a safety/warning result.
